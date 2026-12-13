@@ -1,6 +1,16 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from .api.health import router as health_router
+from .database import init_db
 
-app = FastAPI(title="SupportPilot")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="SupportPilot", lifespan=lifespan)
 app.include_router(health_router)
