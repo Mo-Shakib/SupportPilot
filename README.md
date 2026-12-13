@@ -2,6 +2,10 @@
 
 Support teams spend hours answering routine questions while complex tickets wait for attention. SupportPilot is a local-first demo for ShopNova, a fictional electronics store. It uses FastAPI, LangGraph, Ollama, and PostgreSQL with pgvector to triage tickets, draft replies from help articles and order records, and route sensitive cases to a person for review.
 
+## Cloud demo
+
+Follow the [cloud setup guide](CLOUD_SETUP.md) to seed Neon, configure Gemini and Upstash, and deploy the API on Render and the dashboard on Vercel. The cloud demo limits new agent runs to 100 per UTC day. Render's [free service](https://render.com/docs/free) sleeps after 15 minutes without traffic. The first request can take about a minute.
+
 ## Local setup
 
 Use Python 3.11, Docker with Compose, and a running Ollama server. Local development needs no cloud API keys. Run these commands from the repository root.
@@ -90,7 +94,7 @@ python -m uvicorn app.main:app --reload
 
 ### Verify startup
 
-On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`, enables pgvector, and creates missing tables, including `refund_requests`. Restarting preserves existing rows. Schema changes to existing tables will require migrations.
+On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`, enables pgvector, and creates missing tables. Existing local article vectors are labeled `nomic-embed-text` when the `embedding_model` column is added. Restarting preserves existing rows.
 
 Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. Ticket endpoints require a bearer token. To use Swagger, call `POST /auth/login` with a demo email and the matching password from `backend/.demo.env`, then paste the returned access token into **Authorize**. Tokens expire after 30 minutes. The tenant defaults to `shopnova`.
 
@@ -180,7 +184,7 @@ The tuned prompt also asks for review when a customer requests a person. Case 4 
 
 ## Continuous integration
 
-[GitHub Actions](https://github.com/Mo-Shakib/SupportPilot/actions/workflows/ci.yml) checks every push and pull request to `main`. It installs Python 3.11 dependencies, runs `ruff check backend evals`, builds the Compose stack, checks API health and runs pytest against a fresh pgvector database with a 70% minimum coverage requirement. The six live Ollama cases run locally with `RUN_OLLAMA_TESTS=1`. CI uses no model credentials or hosted inference.
+[GitHub Actions](https://github.com/Mo-Shakib/SupportPilot/actions/workflows/ci.yml) checks every push and pull request to `main`. It checks TypeScript and builds the frontend with Node.js 22. The backend job installs Python 3.11 dependencies, runs `ruff check backend evals`, builds the Compose stack, checks API health and runs pytest against a fresh pgvector database with a 70% minimum coverage requirement. The six live Ollama cases run locally with `RUN_OLLAMA_TESTS=1`. CI uses simulated cloud responses and requires no model credentials.
 
 ## Stop local services
 

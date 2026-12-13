@@ -111,6 +111,8 @@ def main():
         help="Replace the reference predictions with a fresh run.",
     )
     args = parser.parse_args()
+    if Settings().llm_provider != "ollama":
+        parser.error("The frozen evaluation requires Ollama and a local ShopNova database.")
     dataset = (HERE / "eval_tickets.json").read_bytes()
     cases = [Case.model_validate(row) for row in json.loads(dataset)]
     validate_cases(cases)

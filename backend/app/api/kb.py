@@ -6,7 +6,7 @@ from sqlalchemy import select
 from ..agent.guardrails import redact
 from ..models import KBArticle
 from ..schemas import ArticleInput, ArticleResult
-from ..services.kb_service import embed_article, search_knowledge_base
+from ..services.kb_service import embed_articles, search_knowledge_base
 from .deps import Database, Reader, Reviewer
 
 router = APIRouter(prefix="/api/kb", tags=["knowledge base"])
@@ -32,12 +32,11 @@ def publish(payload: ArticleInput, db: Database, user: Reviewer) -> ArticleResul
     if any(redact(text) != text for text in [payload.title, payload.body, *payload.keywords]):
         raise HTTPException(422, "Remove personal details before publishing")
     try:
-        vector = embed_article(fields)
+        embed_articles([fields])
     except (ConnectionError, HTTPError, ResponseError, ValueError) as exc:
         raise HTTPException(503, "Article embedding is unavailable") from exc
-    article = KBArticle(
-        tenant_id=user.tenant_id, embedding=vector, **payload.model_dump(exclude={"keywords"})
-    )
+    fields.pop("keywords")
+    article = KBArticle(tenant_id=user.tenant_id, **fields)
     db.add(article)
     db.commit()
     return article

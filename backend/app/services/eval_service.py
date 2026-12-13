@@ -53,6 +53,7 @@ def evaluation_db() -> Iterator[Session]:
             if (
                 not row
                 or row.embedding is None
+                or row.embedding_model != "nomic-embed-text"
                 or row.body != article["body"]
                 or row.category != article["category"]
             ):

@@ -1,3 +1,6 @@
+from functools import wraps
+from time import time_ns
+
 from langgraph.graph import END, START, StateGraph
 
 from .guardrails import redact
@@ -9,6 +12,17 @@ from .tools import TicketTools
 def run_graph(tools: TicketTools) -> AgentState:
     nodes = AgentNodes(tools)
     graph = StateGraph(AgentState)
+
+    def timed(node):
+        @wraps(node)
+        def invoke(state):
+            start = time_ns()
+            result = node(state)
+            tools.timings.append((node.__name__, start, time_ns()))
+            return result
+
+        return invoke
+
     previous = START
     for node in (
         nodes.triage,
@@ -18,7 +32,7 @@ def run_graph(tools: TicketTools) -> AgentState:
         nodes.guardrail,
         nodes.decide,
     ):
-        graph.add_node(node.__name__, node)
+        graph.add_node(node.__name__, timed(node))
         graph.add_edge(previous, node.__name__)
         previous = node.__name__
     graph.add_edge(previous, END)

@@ -84,6 +84,7 @@ class KBArticle(Base):
     body: Mapped[str]
     category: Mapped[str]
     embedding: Mapped[list[float] | None] = mapped_column(Vector(768))
+    embedding_model: Mapped[str] = mapped_column(server_default="nomic-embed-text")
 
 
 class Ticket(Base):

@@ -18,6 +18,13 @@ def init_db() -> None:
     with get_engine().begin() as connection:
         connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         Base.metadata.create_all(connection)
+        # Existing Phase 9 databases contain only Ollama vectors.
+        connection.execute(
+            text(
+                "ALTER TABLE kb_articles ADD COLUMN IF NOT EXISTS "
+                "embedding_model VARCHAR NOT NULL DEFAULT 'nomic-embed-text'"
+            )
+        )
 
 
 def get_db() -> Iterator[Session]:

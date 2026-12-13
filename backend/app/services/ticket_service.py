@@ -6,8 +6,11 @@ from sqlalchemy.orm import Session
 
 from ..agent.graph import run_graph
 from ..agent.tools import TicketTools
+from ..config import ModelSettings
 from ..models import AgentRun, Ticket, TicketMessage
 from ..schemas import AgentResult
+from .quota import reserve_run
+from .tracing import trace_run
 
 
 def run_agent(db: Session, ticket_id: int, tenant_id: int) -> AgentResult | None:
@@ -30,6 +33,8 @@ def run_agent(db: Session, ticket_id: int, tenant_id: int) -> AgentResult | None
     if ticket.status != "new":
         raise HTTPException(409, "Only new tickets can start an agent run")
 
+    settings = ModelSettings()
+    reserve_run(settings)
     started = perf_counter()
     tools = TicketTools(db, ticket)
     state = run_graph(tools)
@@ -73,4 +78,5 @@ def run_agent(db: Session, ticket_id: int, tenant_id: int) -> AgentResult | None
         )
     )
     db.commit()
+    trace_run(settings, result, tools.timings)
     return result

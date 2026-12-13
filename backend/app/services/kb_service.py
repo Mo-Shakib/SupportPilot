@@ -5,7 +5,9 @@ from langchain_ollama import OllamaEmbeddings
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..config import ModelSettings
 from ..models import KBArticle
+from . import gemini
 
 
 @lru_cache
@@ -19,14 +21,41 @@ def search_knowledge_base(
     """Find the closest embedded help articles within one tenant."""
     if not query.strip() or limit < 1:
         return []
-    vector = embedding_model().embed_query(f"search_query: {query.strip()}")
+    settings = ModelSettings()
+    if settings.llm_provider == "gemini":
+        vector = gemini.embed(settings, [f"task: search result | query: {query.strip()}"])[0]
+    else:
+        vector = embedding_model().embed_query(f"search_query: {query.strip()}")
     statement = (
         select(KBArticle)
-        .where(KBArticle.tenant_id == tenant_id, KBArticle.embedding.is_not(None))
+        .where(
+            KBArticle.tenant_id == tenant_id,
+            KBArticle.embedding_model == settings.embedding_name,
+            KBArticle.embedding.is_not(None),
+        )
         .order_by(KBArticle.embedding.cosine_distance(vector), KBArticle.id)
         .limit(limit)
     )
     return list(db.scalars(statement))
+
+
+def embed_articles(articles: list[dict]) -> None:
+    """Tag the vectors at creation so equal dimensions cannot mix model spaces."""
+    settings = ModelSettings()
+    if settings.llm_provider == "gemini":
+        for offset in range(0, len(articles), 10):
+            batch = articles[offset : offset + 10]
+            texts = [
+                f"title: {a['title']} | text: {a['category']} {', '.join(a['keywords'])}\n{a['body']}"
+                for a in batch
+            ]
+            for article, vector in zip(batch, gemini.embed(settings, texts), strict=True):
+                article["embedding"] = vector
+    else:
+        for article in articles:
+            article["embedding"] = embed_article(article)
+    for article in articles:
+        article["embedding_model"] = settings.embedding_name
 
 
 def embed_article(article: dict) -> list[float]:

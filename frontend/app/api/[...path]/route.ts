@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const backend =
+const backend = (
   process.env.API_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8000";
+  "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 const cookie = "supportpilot_session";
 
 async function handle(
@@ -64,7 +65,9 @@ async function handle(
     return out;
   } catch {
     return error(
-      "Cannot reach the SupportPilot API. Check that the backend is running.",
+      process.env.VERCEL
+        ? "The API is unavailable. The demo may be waking up. Try again in a minute."
+        : "Cannot reach the SupportPilot API. Check that the backend is running.",
       502,
     );
   }

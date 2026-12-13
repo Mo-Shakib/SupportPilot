@@ -2,14 +2,16 @@
 
 ## Ticket workflow
 
-FastAPI serves `POST /api/tickets/{ticket_id}/run-agent` for the local ShopNova tenant. A PostgreSQL row lock serializes attempts on the same ticket. Once a run completes, retries return its stored result. There is no external message or payment integration.
+FastAPI serves `POST /api/tickets/{ticket_id}/run-agent` for the ShopNova tenant. A PostgreSQL row lock serializes attempts on the same ticket. Once a run completes, retries return its stored result. There is no external message or payment integration.
+
+In [cloud mode](CLOUD_SETUP.md), each new run reserves one of 100 slots per UTC day with an atomic Upstash transaction before calling Gemini. If the counter is unavailable, the request stops before inference. An optional Langfuse export sends timing and decision metadata after the database commit.
 
 LangGraph runs six nodes in order.
 
-1. **Triage** masks contact details, card numbers and common password patterns before inference. Ollama returns a category, priority, sentiment and confidence under a Pydantic schema. Confidence is a model estimate.
-2. **Retrieval** embeds the topic with `nomic-embed-text` and fetches the three closest articles by cosine distance within the tenant.
+1. **Triage** masks contact details, card numbers and common password patterns before inference. Ollama or Gemini returns a category, priority, sentiment and confidence under a Pydantic schema. Confidence is a model estimate.
+2. **Retrieval** embeds the topic with `nomic-embed-text` locally or `gemini-embedding-2` in the cloud. It fetches the three closest articles by cosine distance within the tenant and embedding model.
 3. **Tools** look up referenced orders only for the ticket owner and fetch plan details for billing questions. An explicit refund request with one verified purchase and an unambiguous amount can create a pending review. No funds move.
-4. **Drafting** uses the local chat model to select an article and paragraph. The backend numbers the source sentences, adds verified order or request status, and cites the title. A category mismatch caps confidence at 0.84.
+4. **Drafting** uses the selected chat model to choose an article and paragraph. The backend numbers the source sentences, adds verified order or request status, and cites the title. A category mismatch caps confidence at 0.84.
 5. **Guardrails** suppress drafts with missing evidence, unverifiable orders, sensitive text, unverified links or unsupported promises.
 6. **Decision** applies the first matching policy below. The ticket update, tool inputs and outputs, decision, draft, chat token usage and latency are committed together. The local model has zero API cost.
 

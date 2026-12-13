@@ -17,6 +17,13 @@ from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateSchema
 
 
+@pytest.fixture(autouse=True)
+def local_providers(monkeypatch):
+    # A developer's cloud configuration must never send test tickets or traces externally.
+    monkeypatch.setenv("LLM_PROVIDER", "ollama")
+    monkeypatch.setenv("LANGFUSE_BASE_URL", "disabled")
+
+
 @pytest.fixture
 def db():
     url = os.getenv("TEST_DATABASE_URL")

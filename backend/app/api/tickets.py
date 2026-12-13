@@ -14,6 +14,7 @@ from ..schemas import (
     TicketSummary,
 )
 from ..services import review_service
+from ..services.gemini import ModelError
 from ..services.ticket_service import run_agent
 from .deps import Database, Reader, Reviewer
 
@@ -47,9 +48,9 @@ def get_ticket(ticket_id: int, db: Database, user: Reader) -> TicketDetail:
 def run_ticket_agent(ticket_id: int, db: Database, user: Reviewer) -> AgentResult:
     try:
         result = run_agent(db, ticket_id, tenant_id=user.tenant_id)
-    except (ConnectionError, HTTPError, ResponseError, ValidationError) as exc:
+    except (ConnectionError, HTTPError, ResponseError, ValidationError, ModelError) as exc:
         db.rollback()
-        raise HTTPException(503, "Local model unavailable or returned invalid output") from exc
+        raise HTTPException(503, "Model unavailable or returned invalid output") from exc
     if result is None:
         raise HTTPException(404, "Ticket not found")
     return result

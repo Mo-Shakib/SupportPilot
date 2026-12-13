@@ -16,6 +16,7 @@ class TicketTools:
         self.ticket = ticket
         self.steps: list[dict] = []
         self.used: list[str] = []
+        self.timings: list[tuple[str, int, int]] = []
 
     def record(self, name: str, inputs: dict, output):
         """Collect JSON-safe tool observations for the enclosing AgentRun transaction."""
