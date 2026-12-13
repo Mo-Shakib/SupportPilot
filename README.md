@@ -19,7 +19,7 @@ Replace the example `JWT_SECRET` in `backend/.env` with the output of `openssl r
 Compose binds PostgreSQL to `127.0.0.1:5432` and Redis to `127.0.0.1:6379`. If another PostgreSQL server uses port 5432, set `POSTGRES_PORT=5433` in a root `.env` file and change the port in `backend/.env`’s `DATABASE_URL` to 5433 before starting Compose.
 
 ```sh
-docker compose up -d --wait
+docker compose up -d --wait db redis
 ollama pull llama3.2:3b
 ollama pull nomic-embed-text
 python backend/check_setup.py
@@ -63,10 +63,32 @@ with Session(get_engine()) as db:
 
 ## Run the API
 
+Choose one of the following ways to serve FastAPI on port 8000. Both use the same PostgreSQL volume and demo credentials.
+
+### Docker Compose
+
+From the repository root, start the backend, PostgreSQL with pgvector and Redis together. Compose waits for the database and cache before starting FastAPI.
+
+```sh
+docker compose up --build -d --wait
+docker compose ps
+curl --fail http://127.0.0.1:8000/health
+```
+
+The Python 3.11 image runs as a non-root user. Compose reads `backend/.env` at runtime if present and sets the database and cache addresses to the internal service names. A fresh checkout can pass the health check without credentials. Set a private `JWT_SECRET` and load the demo from the host as described above to sign in. Keep `backend/.demo.env` on the host.
+
+Ollama runs on the host at `http://host.docker.internal:11434` from the container's perspective. If the container needs a different reachable address, set `OLLAMA_HOST_DOCKER` in the root `.env`. To change the published API port, set `BACKEND_PORT` there and update the frontend's `API_URL`. Rerun the Compose command after changing settings or backend code.
+
+### Local Python with automatic reload
+
+If the containerized backend is running, first run `docker compose stop backend` from the repository root. Keep the database and Redis running.
+
 ```sh
 cd backend
 python -m uvicorn app.main:app --reload
 ```
+
+### Verify startup
 
 On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`, enables pgvector, and creates missing tables, including `refund_requests`. Restarting preserves existing rows. Schema changes to existing tables will require migrations.
 
@@ -156,6 +178,10 @@ The Phase 8 baseline used the prompts from `50b7672` with the order tool already
 
 The tuned prompt also asks for review when a customer requests a person. Case 4 went to a reviewer, improving automatic resolution precision from 11/12 to 10/10. Case 16, a cancellation, was misclassified as shipping and went to review too. That reduced automatic resolution recall from 11/11 to 10/11. Both runs made 29/30 correct routing decisions. These results measure regression on the examples used for tuning. They do not establish accuracy on unseen tickets.
 
+## Continuous integration
+
+[GitHub Actions](https://github.com/Mo-Shakib/SupportPilot/actions/workflows/ci.yml) checks every push and pull request to `main`. It installs Python 3.11 dependencies, runs `ruff check backend evals`, builds the Compose stack, checks API health and runs pytest against a fresh pgvector database with a 70% minimum coverage requirement. The six live Ollama cases run locally with `RUN_OLLAMA_TESTS=1`. CI uses no model credentials or hosted inference.
+
 ## Stop local services
 
-Stop the API with Ctrl+C. From the repository root, run `docker compose down` to stop the services and preserve the PostgreSQL volume.
+Stop any foreground development servers with Ctrl+C. From the repository root, run `docker compose down` to stop the services and preserve the PostgreSQL volume.
