@@ -155,6 +155,7 @@ activemq-data/
 
 # Environments
 .env
+backend/.demo.env
 .envrc
 .venv/
 env/

@@ -30,14 +30,17 @@ The setup check connects to PostgreSQL, checks for pgvector, pings Redis, and as
 
 ## Load the ShopNova demo
 
-With PostgreSQL and Ollama running, run both seed commands in the virtual environment. They initialize the schema, so the API can stay offline.
+With PostgreSQL and Ollama running, run the seed commands in the virtual environment. They initialize the schema, so the API can stay offline.
 
 ```sh
 cd backend
 python -m app.seed.seed_kb
 python -m app.seed.seed_tickets
+python -m app.seed.seed_users
 cd ..
 ```
+
+The user seed creates `agent@shopnova.example`, `admin@shopnova.example` and `viewer@shopnova.example`. It writes random passwords to the owner-only, Git-ignored `backend/.demo.env` file. Keep this file private. Running the seed again checks the existing credentials without changing them.
 
 The fictional dataset includes 40 help articles across six categories, 20 customers, 30 orders and 30 tickets with opening messages. The ticket file has ten cases at each difficulty level. Tickets start unclassified so the agent can triage them later.
 
@@ -67,15 +70,44 @@ python -m uvicorn app.main:app --reload
 
 On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`, enables pgvector, and creates missing tables, including `refund_requests`. Restarting preserves existing rows. Schema changes to existing tables will require migrations.
 
-Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. From a second terminal, run the agent on the first seeded tracking ticket.
+Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. Ticket endpoints require a bearer token. To use Swagger, call `POST /auth/login` with a demo email and the matching password from `backend/.demo.env`, then paste the returned access token into **Authorize**. Tokens expire after 30 minutes. The tenant defaults to `shopnova`.
+
+## Try a human review
+
+In a second terminal, start at the repository root. This example signs in as an agent, runs the model on the first seeded duplicate-charge ticket and reads the review queue. It leaves the reply pending for inspection.
 
 ```sh
-curl -fsS -X POST http://localhost:8000/api/tickets/1/run-agent | python3 -m json.tool
+source .venv/bin/activate
+python - <<'PYTHON'
+from dotenv import dotenv_values
+import httpx
+
+with httpx.Client(base_url="http://127.0.0.1:8000", timeout=180) as api:
+    login = api.post("/auth/login", json={
+        "email": "agent@shopnova.example",
+        "password": dotenv_values("backend/.demo.env")["AGENT_PASSWORD"],
+    })
+    login.raise_for_status()
+    api.headers["Authorization"] = "Bearer " + login.json()["access_token"]
+    result = api.post("/api/tickets/11/run-agent")
+    result.raise_for_status()
+    print(result.json())
+    print(api.get("/api/tickets", params={"status": "waiting_human"}).json())
+    print(api.get("/api/tickets/11").json())
+PYTHON
 ```
 
-The response includes triage, confidence, a numbered draft and source title, the decision and reason, tools used, chat token count and latency. Each ticket's first completed run is saved. Repeating the POST returns that result without creating a second reply. Try ticket 2 for a password reset or ticket 22 for a large refund review on a fresh seed.
+Viewers can read their tenant's tickets, messages, drafts, citations and tool results. Agents and admins can also run the agent and review replies. Repeating `run-agent` returns the original saved result. Fetch ticket details to see later edits.
 
-This local endpoint is scoped to ShopNova and has no authentication yet. Keep it on localhost. Automatic resolution records a message in the demo database. No emails are sent and no payments are made. See [the architecture notes](ARCHITECTURE.md) for the decision rules.
+| Action | Request | Effect |
+| --- | --- | --- |
+| Save an edit | `POST /api/tickets/11/edit` with `{"draft_reply":"Please check whether both charges have posted.","rating":"good","note":"Shortened the reply"}` | Records feedback and keeps the draft in review. The optional rating defaults to `bad` for a correction. |
+| Approve | `POST /api/tickets/11/approve` | Records the latest draft as a human reply and resolves the ticket. |
+| Escalate | `POST /api/tickets/11/escalate` with `{"reason":"Billing specialist needed"}` | Escalates an open ticket without posting a reply. |
+
+Approval and escalation are alternative decisions. Each action records an audit entry. No email leaves the demo and no money moves. For the decision rules see [the architecture notes](ARCHITECTURE.md).
+
+## Run the integration tests
 
 After the first startup, run the PostgreSQL tests from the repository root with the virtual environment active. Each test creates a separate schema inside a transaction that rolls back on exit.
 

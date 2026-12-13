@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from ..models import Customer, Order, RefundRequest, Ticket
 from ..services import kb_service
+from .guardrails import redact
 
 
 class TicketTools:
@@ -26,7 +27,8 @@ class TicketTools:
         """Retrieve the three closest articles belonging to this tenant."""
         rows = kb_service.search_knowledge_base(self.db, query, tenant_id=self.ticket.tenant_id)
         articles = [
-            {"id": a.id, "title": a.title, "category": a.category, "body": a.body} for a in rows
+            {"id": a.id, "title": redact(a.title), "category": a.category, "body": redact(a.body)}
+            for a in rows
         ]
         return self.record("search_knowledge_base", {"query": query}, articles)
 

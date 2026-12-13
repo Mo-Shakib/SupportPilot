@@ -24,3 +24,11 @@ LangGraph runs six nodes in order.
 - `backend/app/` holds the API, graph, data services, database models and fictional seed data.
 - `backend/tests/` holds API, database and agent tests. PostgreSQL tests use temporary schemas.
 - `frontend/` and `evals/` contain placeholders for the dashboard and evaluation suite.
+
+## Human review
+
+Login verifies a bcrypt password for an email within a tenant. Each authenticated request validates a signed, expiring JWT and loads the user's current role and tenant. Viewers can read tickets. Agents and admins can also run the graph, save a revision, approve a reply or escalate a ticket.
+
+The review queue filters tickets by status and category. The detail view reconstructs evidence from the saved run, so reading a ticket never invokes Ollama. The original customer text stays in PostgreSQL. Pattern-based redaction masks contact details, card numbers and passwords before model and embedding calls, and in ticket responses. These checks cover common formats and can miss unusual phrasing.
+
+A review action locks the tenant's ticket row. Editing adds feedback and stores the revised draft in the audit history while preserving the original agent run. Approval checks the latest draft against the recorded evidence, appends a human message, resolves the ticket and writes the audit record in one transaction. An unsafe manual revision returns HTTP 422. An unsafe generated reply escalates automatically with a reason in the run trace. A second approval or a review of a closed ticket returns HTTP 409.

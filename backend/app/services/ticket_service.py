@@ -1,20 +1,20 @@
 from time import perf_counter
 
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..agent.graph import run_graph
 from ..agent.tools import TicketTools
-from ..models import AgentRun, Tenant, Ticket, TicketMessage
+from ..models import AgentRun, Ticket, TicketMessage
 from ..schemas import AgentResult
 
 
-def run_agent(db: Session, ticket_id: int, tenant_slug: str) -> AgentResult | None:
+def run_agent(db: Session, ticket_id: int, tenant_id: int) -> AgentResult | None:
     """Serialize submissions per ticket and commit the decision with its trace."""
     ticket = db.scalar(
         select(Ticket)
-        .join(Tenant)
-        .where(Ticket.id == ticket_id, Tenant.slug == tenant_slug)
+        .where(Ticket.id == ticket_id, Ticket.tenant_id == tenant_id)
         .with_for_update(of=Ticket)
     )
     if ticket is None:
@@ -26,6 +26,9 @@ def run_agent(db: Session, ticket_id: int, tenant_slug: str) -> AgentResult | No
     )
     if prior is not None:
         return AgentResult.model_validate(prior.steps_json[-1]["result"])
+
+    if ticket.status != "new":
+        raise HTTPException(409, "Only new tickets can start an agent run")
 
     started = perf_counter()
     tools = TicketTools(db, ticket)

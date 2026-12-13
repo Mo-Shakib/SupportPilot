@@ -6,10 +6,24 @@ from decimal import Decimal
 from .state import AgentState, Decision
 
 ORDER = re.compile(r"\bORD-\d+\b", re.I)
-CARD = re.compile(r"(?<!\d)(?:\d[ -]?){15}\d(?!\d)")
-PHONE = re.compile(r"(?<!\w)\+?\d(?:[ ().-]*\d){9,14}(?!\d)")
+CARD = re.compile(r"(?<!\d)(?:\d[ -]?){14,18}\d(?!\d)")
+PHONE = re.compile(r"(?<!\w)(?:\+?\d|\(\d)(?:[ ().-]*\d){9,14}(?!\d)")
 EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
-PASSWORD = re.compile(r"\b(?:my )?password\s*(?:is\s+|[:=]\s*)\S+", re.I)
+PASSWORD = re.compile(
+    r"\b(?:my |your )?(?:temporary |new )?(?:password|passcode|pwd)\s*(?:is\s+|[:=]\s*)\S+", re.I
+)
+TIME = re.compile(
+    r"\b(?:today|tonight|tomorrow|next (?:week|month|business day)|"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)day|"
+    r"\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))|"
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+    r"aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?) \d{1,2}(?:st|nd|rd|th)?|"
+    r"\d{1,4}[-/]\d{1,2}[-/]\d{1,4}|"
+    r"(?:\d+(?:[-–]\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|an?) "
+    r"(?:business )?(?:minutes?|hours?|days?|weeks?|months?|hrs?|mins?))\b",
+    re.I,
+)
+LINK = re.compile(r"(?:https?://|www\.)[^\s<>]+|\b(?:[\w-]+\.)+[a-z]{2,}/[^\s<>]*", re.I)
 MONEY = re.compile(
     r"(?:\$|\bUSD)\s*(\d[\d,]*(?:\.\d{1,2})?)|\b(\d[\d,]*(?:\.\d{1,2})?)\s*(?:USD|dollars?)\b",
     re.I,
@@ -44,19 +58,28 @@ def amounts(text: str) -> set[Decimal]:
 
 
 def check_draft(reply: str, orders: list[dict], source: str) -> str | None:
-    if redact(reply) != reply:
+    if redact(reply) != reply or re.search(r"\[(?:EMAIL|CARD|PHONE|PASSWORD)\]", reply):
         return "Sensitive data in draft"
-    if re.search(r"guaranteed|we will refund you today", reply, re.I):
-        return "Unsupported promise"
     if REFUND.search(reply) and max(amounts(reply), default=0) > 50:
         return "Refund over $50 in draft"
-    if re.search(r"https?://|www\.", reply, re.I):
-        return "No verified tracking link"
-    verified = {order.get("order_number") for order in orders}
-    if any(number.upper() not in verified for number in ORDER.findall(reply)):
+
+    verified = [order for order in orders if order.get("order_number") and "error" not in order]
+    numbers = {order["order_number"].upper() for order in verified}
+    if any(number.upper() not in numbers for number in ORDER.findall(reply)):
         return "Unverified order number"
-    for when in re.findall(r"\b(?:today|tomorrow|in \d+ (?:minutes?|hours?|days?))\b", reply, re.I):
-        if when.lower() not in source.lower():
+    urls = {order.get("tracking_url") for order in verified}
+    if any(link.rstrip(".,;!?)") not in urls for link in LINK.findall(reply)):
+        return "No verified tracking link"
+
+    # Confirmation must cover the entire claim. A pending request proves no payout.
+    confirmed = {o["confirmed_promise"] for o in verified if o.get("confirmed_promise")}
+    supported_times = {value.strip().lower() for value in TIME.findall(source)}
+    for sentence in re.split(r"(?<=[.!?])\s+|\n", reply):
+        if sentence.strip() in confirmed:
+            continue
+        if re.search(r"\bguaranteed\b|we(?:\s+will|'ll)\s+refund\s+you\s+today", sentence, re.I):
+            return "Unsupported promise"
+        if any(value.strip().lower() not in supported_times for value in TIME.findall(sentence)):
             return "Unverified time promise"
     return None
 

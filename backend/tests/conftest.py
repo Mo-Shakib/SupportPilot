@@ -2,11 +2,19 @@ import os
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import create_engine
+import pytest_asyncio
+from app.agent import prompts
+from app.agent.state import DraftSelection, Triage
+from app.database import get_db
+from app.main import app
+from app.models import Base, KBArticle, Ticket, User
+from app.seed.seed_tickets import seed_tickets
+from app.services import kb_service
+from bcrypt import gensalt, hashpw
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateSchema
-
-from app.models import Base
 
 
 @pytest.fixture
@@ -27,3 +35,55 @@ def db():
                 yield session
     finally:
         engine.dispose()
+
+
+@pytest.fixture
+def shop(db, monkeypatch):
+    seed_tickets(db)
+    ticket = db.scalar(select(Ticket).order_by(Ticket.id))
+    article = KBArticle(
+        id=1,
+        tenant_id=ticket.tenant_id,
+        title="Track your parcel",
+        category="shipping",
+        body="Open Orders. Choose Track package.",
+    )
+    monkeypatch.setattr(kb_service, "search_knowledge_base", lambda *args, **kwargs: [article])
+
+    def complete(schema, instructions, payload):
+        if schema is Triage:
+            return Triage(
+                category="shipping", priority="low", sentiment="neutral", confidence=0.92
+            ), 52
+        return DraftSelection(article=1, paragraph=1), 123
+
+    monkeypatch.setattr(prompts, "complete", complete)
+    return ticket
+
+
+@pytest_asyncio.fixture
+async def client(db, shop, monkeypatch):
+    monkeypatch.setenv("JWT_SECRET", uuid4().hex)
+    monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/unused")
+    hashed = hashpw(b"demo-fixture", gensalt(rounds=4)).decode()
+    for role in ("agent", "admin", "viewer"):
+        db.add(
+            User(
+                tenant_id=shop.tenant_id,
+                email=f"{role}@shopnova.example",
+                role=role,
+                hashed_password=hashed,
+            )
+        )
+    db.commit()
+    app.dependency_overrides[get_db] = lambda: db
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.post(
+                "/auth/login", json={"email": "agent@shopnova.example", "password": "demo-fixture"}
+            )
+            assert response.status_code == 200
+            client.headers["Authorization"] = f"Bearer {response.json()['access_token']}"
+            yield client
+    finally:
+        app.dependency_overrides.pop(get_db)
