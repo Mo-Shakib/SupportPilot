@@ -2,6 +2,14 @@
 
 Support teams spend hours answering routine questions while complex tickets wait for attention. SupportPilot is a local-first demo for ShopNova, a fictional electronics store. It uses FastAPI, LangGraph, Ollama, and PostgreSQL with pgvector to triage tickets, draft replies from help articles and order records, and route sensitive cases to a person for review.
 
+## How it works
+
+[![An agent starts a ticket run. SupportPilot classifies the request, retrieves articles, checks records, drafts a cited reply and applies guardrails before choosing automatic resolution, human review or escalation.](docs/ticket-workflow.svg)](docs/ticket-workflow.svg)
+
+A routine “Where is my order?” ticket can close automatically when SupportPilot verifies the order and finds a matching guide. A request for a $75 refund goes to a person because it exceeds the $50 escalation threshold. The agent can record a pending refund request, but it cannot issue a payment.
+
+See the [system architecture and routing rules](ARCHITECTURE.md) for how the dashboard, API, database and models work together.
+
 ## Cloud demo
 
 Follow the [cloud setup guide](CLOUD_SETUP.md) to seed Neon, configure Gemini or [Groq](CLOUD_SETUP.md#use-groq-on-render) with Upstash, and deploy the API on Render and the dashboard on Vercel. Groq uses PostgreSQL text search by default and works without a Gemini key. The cloud demo limits new agent runs to 100 per UTC day. Render's [free service](https://render.com/docs/free) sleeps after 15 minutes without traffic. The first request can take about a minute.

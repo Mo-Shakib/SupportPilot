@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="714" viewBox="0 0 1040 714" role="img" aria-labelledby="title desc">
+  <title id="title">SupportPilot system architecture</title>
+  <desc id="desc">The browser uses the Next.js dashboard and its API proxy. FastAPI validates access, checks for a prior run and reserves cloud quota through Upstash. LangGraph retrieves PostgreSQL records and calls the selected model. The API commits the result to PostgreSQL and can export timing metadata to Langfuse.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #202329 }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #596374 }
+      .heading { font-size: 22px; font-weight: 700 }
+      .body { font-size: 17px; fill: #505b6b }
+      .small { font-size: 15px; font-weight: 700; fill: #596374 }
+      .box { fill: #fff; stroke: #d8dde5; stroke-width: 1.5 }
+      .icon { fill: none; stroke: #39495f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+      .line { fill: none; stroke: #687588; stroke-width: 2.5; stroke-linejoin: round }
+      .remote { stroke-dasharray: 6 5 }
+    </style>
+    <marker id="end" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 5 0 10Z" fill="#687588"/>
+    </marker>
+    <marker id="start" markerWidth="9" markerHeight="10" refX="1" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M9 0 0 5 9 10Z" fill="#687588"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="714" rx="24" fill="#f5f7fa"/>
+  <text class="label" x="32" y="46">CLIENT &amp; STORAGE</text>
+  <text class="label" x="344" y="46">BACKEND</text>
+  <text class="label" x="756" y="46">SERVICES</text>
+
+  <!-- The enclosing panel is a single Python application. -->
+  <rect x="344" y="70" width="352" height="570" rx="20" fill="#fff0e9" stroke="#f4b9a6" stroke-width="1.5"/>
+  <g transform="translate(365 92)">
+    <rect width="40" height="40" rx="12" fill="#e54a21"/>
+    <path fill="#fff" d="M6 19 34 7 23 34l-5-10 9-11-12 9Z"/>
+    <path fill="#ffb69b" d="m15 22 1 9 3-5-1-2 9-11Z"/>
+  </g>
+  <text class="heading" x="418" y="120">FastAPI</text>
+  <text class="small" x="675" y="118" text-anchor="end" style="fill:#a03212">Local or Render</text>
+
+  <!-- Solid arrows show request, inference and storage paths. -->
+  <g class="line" marker-end="url(#end)">
+    <path d="M158 180V222" marker-start="url(#start)"/>
+    <path d="M289 264H359" marker-start="url(#start)"/>
+    <path d="M520 286V319"/>
+    <path d="M520 462V501"/>
+    <path d="M681 394H751" marker-start="url(#start)"/>
+    <path d="M359 410H169Q158 410 158 421V454" marker-start="url(#start)"/>
+    <path d="M365 560H289"/>
+    <path class="remote" d="M681 212H751" marker-start="url(#start)"/>
+    <path class="remote" d="M675 560H751"/>
+  </g>
+  <text class="small" x="174" y="207">HTTPS</text>
+  <text class="small" x="315" y="250" text-anchor="middle">JWT</text>
+  <text class="small" x="536" y="309">New run</text>
+  <text class="small" x="536" y="486">Decision</text>
+  <text class="small" x="176" y="435">Read evidence</text>
+  <text class="small" x="315" y="545" text-anchor="middle">Save</text>
+
+  <!-- Browser and same-origin Next.js proxy. -->
+  <g transform="translate(32 70)">
+    <rect class="box" width="252" height="106" rx="16"/>
+    <g class="icon" transform="translate(22 21)">
+      <rect x="0" y="0" width="28" height="23" rx="4"/>
+      <path d="M0 7h28M5 3.5h1m4 0h1"/>
+    </g>
+    <text class="heading" x="63" y="41">Browser</text>
+    <text class="body" x="22" y="77">Tickets and analytics</text>
+  </g>
+  <g transform="translate(32 227)">
+    <rect class="box" width="252" height="143" rx="16"/>
+    <path class="icon" d="m31 28-9 9 9 9m11-18 9 9-9 9m-3-22-6 26"/>
+    <text class="heading" x="63" y="45">Next.js</text>
+    <text class="body" x="22" y="76">Dashboard and API proxy</text>
+    <text class="body" x="22" y="99">HTTP-only session cookie</text>
+    <text class="small" x="22" y="126">Local or Vercel</text>
+  </g>
+  <g transform="translate(32 459)">
+    <rect width="252" height="181" rx="16" fill="#eaf2ff" stroke="#b8cee9" stroke-width="1.5"/>
+    <g class="icon" style="stroke:#265793">
+      <ellipse cx="36" cy="29" rx="13" ry="5"/>
+      <path d="M23 29v18a13 5 0 0 0 26 0V29M23 38a13 5 0 0 0 26 0"/>
+    </g>
+    <text class="heading" x="63" y="46" style="fill:#224e85">PostgreSQL</text>
+    <text class="body" x="22" y="79">Tickets, orders and users</text>
+    <text class="body" x="22" y="104">Articles and embeddings</text>
+    <text class="body" x="22" y="129">Agent runs and audit logs</text>
+    <text class="small" x="22" y="161">Local or Neon</text>
+  </g>
+
+  <!-- Execution within FastAPI. -->
+  <g transform="translate(365 154)">
+    <rect class="box" width="310" height="129" rx="12"/>
+    <text class="heading" x="20" y="35">Authorize request</text>
+    <text class="body" x="20" y="64">Check token, role and tenant.</text>
+    <text class="body" x="20" y="88">Lock the ticket and reuse any</text>
+    <text class="body" x="20" y="111">completed run.</text>
+  </g>
+  <g transform="translate(365 324)">
+    <rect class="box" width="310" height="135" rx="12"/>
+    <text class="heading" x="20" y="37">LangGraph</text>
+    <text class="body" x="20" y="67">Classify and find evidence.</text>
+    <text class="body" x="20" y="91">Check records and draft a reply.</text>
+    <text class="body" x="20" y="115">Apply guardrails and route.</text>
+  </g>
+  <g transform="translate(365 506)">
+    <rect class="box" width="310" height="113" rx="12"/>
+    <text class="heading" x="20" y="37">Commit result</text>
+    <text class="body" x="20" y="67">Save the run and ticket status</text>
+    <text class="body" x="20" y="91">in one transaction.</text>
+  </g>
+
+  <!-- External dependencies. -->
+  <g transform="translate(756 154)">
+    <rect class="box" width="252" height="129" rx="16"/>
+    <text class="heading" x="21" y="36">Upstash Redis</text>
+    <text class="body" x="21" y="67">Limit cloud runs to 100</text>
+    <text class="body" x="21" y="91">per UTC day across both</text>
+    <text class="body" x="21" y="114">hosted providers.</text>
+  </g>
+  <g transform="translate(756 312)">
+    <rect class="box" width="252" height="162" rx="16"/>
+    <text class="heading" x="21" y="38">Model provider</text>
+    <text class="body" x="21" y="70">Ollama locally</text>
+    <text class="body" x="21" y="94">Gemini or Groq on Render</text>
+    <path d="M21 112H231" stroke="#d8dde5"/>
+    <text class="small" x="21" y="140">Triage and draft selection</text>
+  </g>
+  <g transform="translate(756 503)">
+    <rect class="box" width="252" height="137" rx="16"/>
+    <text class="heading" x="21" y="39">Langfuse</text>
+    <text class="body" x="21" y="70">Optional trace export</text>
+    <text class="body" x="21" y="94">after commit. Excludes</text>
+    <text class="body" x="21" y="118">ticket text and replies.</text>
+  </g>
+  <path class="line" d="M32 679h49"/>
+  <text class="small" x="94" y="685">Core request path</text>
+  <path class="line remote" d="M281 679h49"/>
+  <text class="small" x="343" y="685">Cloud quota or optional tracing</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="550" viewBox="0 0 1040 550" role="img" aria-labelledby="title desc">
+  <title id="title">How SupportPilot handles a ticket</title>
+  <desc id="desc">An agent starts a run in the dashboard. SupportPilot masks sensitive text, classifies the request, retrieves articles, checks customer records, drafts a cited reply, checks guardrails and routes the ticket to automatic resolution, human review or escalation.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #202329 }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #596374 }
+      .heading { font-size: 22px; font-weight: 700 }
+      .step { font-size: 20px; font-weight: 700 }
+      .body { font-size: 17px; fill: #505b6b }
+      .num { font-size: 16px; font-weight: 700; fill: #b23512; text-anchor: middle }
+      .card { fill: #fff; stroke: #d8dde5; stroke-width: 1.5 }
+      .link { fill: none; stroke: #687588; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round }
+      .icon { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#687588"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="550" rx="24" fill="#f5f7fa"/>
+  <g>
+    <text class="label" x="32" y="46">DASHBOARD</text>
+    <text class="label" x="312" y="46">AGENT WORKFLOW</text>
+    <text class="label" x="728" y="46">TICKET OUTCOME</text>
+  </g>
+
+  <!-- A request enters the first step. Only the decision branches. -->
+  <g class="link">
+    <path d="M262 113H306" marker-end="url(#arrow)"/>
+    <path d="M654 472H680Q690 472 690 462V148Q690 138 700 138H722" marker-end="url(#arrow)"/>
+    <path d="M690 292H722" marker-end="url(#arrow)"/>
+    <path d="M690 446H722" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#687588">
+    <circle cx="690" cy="292" r="4.5"/>
+    <circle cx="690" cy="446" r="4.5"/>
+  </g>
+
+  <rect class="card" x="32" y="70" width="230" height="250" rx="16"/>
+  <g transform="translate(53 93)">
+    <rect width="40" height="40" rx="12" fill="#e54a21"/>
+    <path fill="#fff" d="M6 19 34 7 23 34l-5-10 9-11-12 9Z"/>
+    <path fill="#ffb69b" d="m15 22 1 9 3-5-1-2 9-11Z"/>
+  </g>
+  <text class="heading" x="105" y="120">New ticket</text>
+  <text class="body" x="53" y="169">
+    <tspan x="53">An agent opens the</tspan>
+    <tspan x="53" dy="24">customer’s request</tspan>
+    <tspan x="53" dy="24">and starts a run.</tspan>
+  </text>
+  <rect x="53" y="249" width="188" height="46" rx="10" fill="#cf3c15"/>
+  <path d="M84 264 97 272 84 280Z" fill="#fff"/>
+  <text x="110" y="278" style="fill:#fff;font-size:18px;font-weight:700">Run agent</text>
+  <g transform="translate(45 365)">
+    <path class="icon" stroke="#687588" d="M3 13a10 10 0 1 0 3-8L2 9m0-7v7h7m4-2v6l4 2"/>
+    <text class="step" x="36" y="20">On retry</text>
+    <text class="body" x="0" y="55">The dashboard shows</text>
+    <text class="body" x="0" y="79">the saved result without</text>
+    <text class="body" x="0" y="103">running the agent again.</text>
+  </g>
+
+  <rect class="card" x="312" y="70" width="342" height="444" rx="16"/>
+  <path d="M351 113V472" stroke="#f6b7a4" stroke-width="2"/>
+  <g fill="#fff0e9" stroke="#f7c3b3">
+    <circle cx="351" cy="113" r="18"/>
+    <circle cx="351" cy="185" r="18"/>
+    <circle cx="351" cy="257" r="18"/>
+    <circle cx="351" cy="329" r="18"/>
+    <circle cx="351" cy="401" r="18"/>
+    <circle cx="351" cy="472" r="18"/>
+  </g>
+  <g>
+    <text class="num" x="351" y="119">1</text>
+    <text class="step" x="387" y="108">Triage</text>
+    <text class="body" x="387" y="132">Mask sensitive text and classify.</text>
+    <text class="num" x="351" y="191">2</text>
+    <text class="step" x="387" y="180">Find help articles</text>
+    <text class="body" x="387" y="204">Retrieve up to three matches.</text>
+    <text class="num" x="351" y="263">3</text>
+    <text class="step" x="387" y="252">Check records</text>
+    <text class="body" x="387" y="276">Verify orders and plan details.</text>
+    <text class="num" x="351" y="335">4</text>
+    <text class="step" x="387" y="324">Draft a reply</text>
+    <text class="body" x="387" y="348">Cite the supporting article.</text>
+    <text class="num" x="351" y="407">5</text>
+    <text class="step" x="387" y="396">Apply guardrails</text>
+    <text class="body" x="387" y="420">Block unsupported claims.</text>
+    <text class="num" x="351" y="478">6</text>
+    <text class="step" x="387" y="467">Route the ticket</text>
+    <text class="body" x="387" y="491">Check policy and confidence.</text>
+  </g>
+
+  <g transform="translate(728 70)">
+    <rect width="280" height="136" rx="16" fill="#e5f6ee" stroke="#a7dac2"/>
+    <g class="icon" stroke="#08754c">
+      <circle cx="35" cy="37" r="12"/>
+      <path d="m29 37 4 4 8-9"/>
+    </g>
+    <text class="heading" x="60" y="45" style="fill:#096644">Auto-resolve</text>
+    <text class="body" x="23" y="80">Save the agent’s reply and</text>
+    <text class="body" x="23" y="104">close the ticket.</text>
+  </g>
+  <g transform="translate(728 224)">
+    <rect width="280" height="136" rx="16" fill="#fff4db" stroke="#ebcf8b"/>
+    <g class="icon" stroke="#925b03">
+      <circle cx="35" cy="31" r="6"/>
+      <path d="M24 48v-2a11 7 0 0 1 22 0v2"/>
+    </g>
+    <text class="heading" x="60" y="45" style="fill:#815000">Human review</text>
+    <text class="body" x="23" y="80">A reviewer can edit, approve</text>
+    <text class="body" x="23" y="104">or escalate the draft.</text>
+  </g>
+  <g transform="translate(728 378)">
+    <rect width="280" height="136" rx="16" fill="#ffedee" stroke="#efb8bf"/>
+    <path class="icon" stroke="#af2c44" d="M26 50V25m0 1c8-6 13 5 21 0v14c-8 5-13-6-21 0"/>
+    <text class="heading" x="60" y="45" style="fill:#a12a40">Escalate</text>
+    <text class="body" x="23" y="80">Flag the case for a person</text>
+    <text class="body" x="23" y="104">and record the reason.</text>
+  </g>
+</svg>

@@ -1,5 +1,9 @@
 # SupportPilot architecture
 
+[![The browser connects through Next.js to FastAPI. FastAPI checks access and cloud quota, runs LangGraph with PostgreSQL and the configured model, saves the result and optionally exports a trace to Langfuse.](docs/architecture.svg)](docs/architecture.svg)
+
+The browser talks to Next.js. FastAPI handles authentication, database access and model calls. The same backend runs locally and on Render. See the [ticket workflow](README.md#how-it-works) for the steps a support agent sees.
+
 ## Ticket workflow
 
 FastAPI serves `POST /api/tickets/{ticket_id}/run-agent` for the ShopNova tenant. A PostgreSQL row lock serializes attempts on the same ticket. Once a run completes, retries return its stored result. There is no external message or payment integration.
