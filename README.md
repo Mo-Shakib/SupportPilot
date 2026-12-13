@@ -135,4 +135,27 @@ docker compose exec db psql -U supportpilot -d supportpilot -c '\dt'
 (source backend/.env && TEST_DATABASE_URL="$DATABASE_URL" python -m pytest -q)
 ```
 
+To include the six live Ollama category checks and enforce the 70% coverage minimum, run this from the repository root with PostgreSQL and Ollama running.
+
+```sh
+(
+  source backend/.env &&
+  cd backend &&
+  TEST_DATABASE_URL="$DATABASE_URL" RUN_OLLAMA_TESTS=1 \
+    python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=70
+)
+```
+
+## Evaluate the support agent
+
+After loading the ShopNova knowledge base, run `python evals/run_eval.py` from the repository root. This runs the local graph on [30 labeled tickets](evals/eval_tickets.json) with real inference, retrieval and order tools. It uses a temporary PostgreSQL schema and rolls back all ticket and refund changes. The API can stay offline.
+
+The runner compares each prediction with the [baseline](evals/baseline.json) and updates [predictions.json](evals/predictions.json) and the [evaluation report](evals/results.md). It checks that the dataset and model match. To start a new comparison, run `python evals/run_eval.py --save-baseline` **before** changing the prompts. This replaces the saved baseline.
+
+The Phase 8 baseline used the prompts from `50b7672` with the order tool already enabled. Clarifying how to classify receipts, damaged items and checkout failures raised triage accuracy from 26/30 to 29/30. Retrieval found the expected article in the top three for all 30 tickets in both runs.
+
+The tuned prompt also asks for review when a customer requests a person. Case 4 went to a reviewer, improving automatic resolution precision from 11/12 to 10/10. Case 16, a cancellation, was misclassified as shipping and went to review too. That reduced automatic resolution recall from 11/11 to 10/11. Both runs made 29/30 correct routing decisions. These results measure regression on the examples used for tuning. They do not establish accuracy on unseen tickets.
+
+## Stop local services
+
 Stop the API with Ctrl+C. From the repository root, run `docker compose down` to stop the services and preserve the PostgreSQL volume.

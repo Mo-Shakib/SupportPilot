@@ -1,0 +1,397 @@
+{
+  "dataset": "be53f08ca6ca8d1c1150eb79bcfc6e127aa7156f6b6a25a80b10456118fa248b",
+  "model": "llama3.2:3b",
+  "prompts": "0a9653fe9353763f1afbecea61d1f432dd8379221189b1f2fad6f9380f9e9dda",
+  "predictions": [
+    {
+      "id": 1,
+      "category": "shipping",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Where is my order? Track a ShopNova package",
+        "Why did my order arrive in separate boxes?",
+        "The wrong product was in my box"
+      ],
+      "citation": "Where is my order? Track a ShopNova package",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 2,
+      "category": "shipping",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "How long does delivery take?",
+        "Change the shipping address before dispatch",
+        "Tracking has stopped updating"
+      ],
+      "citation": "How long does delivery take?",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 3,
+      "category": "shipping",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Change the shipping address before dispatch",
+        "Arrange pickup after a missed delivery",
+        "Manage saved delivery addresses"
+      ],
+      "citation": "Change the shipping address before dispatch",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 4,
+      "category": "shipping",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Tracking has stopped updating",
+        "Arrange pickup after a missed delivery",
+        "Report a missing parcel marked delivered"
+      ],
+      "citation": "Tracking has stopped updating",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 5,
+      "category": "shipping",
+      "decision": "escalate",
+      "retrieved": [
+        "Where is my order? Track a ShopNova package",
+        "Tracking has stopped updating",
+        "Why did my order arrive in separate boxes?"
+      ],
+      "citation": null,
+      "has_draft": false,
+      "reason": "Missing knowledge or unverifiable order"
+    },
+    {
+      "id": 6,
+      "category": "billing",
+      "decision": "needs_review",
+      "retrieved": [
+        "I was charged twice for one order",
+        "Download an invoice or receipt",
+        "Cancel automatic plan renewal"
+      ],
+      "citation": "I was charged twice for one order",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 7,
+      "category": "billing",
+      "decision": "needs_review",
+      "retrieved": [
+        "ShopNova refund policy and eligibility",
+        "Start a return for an unwanted item",
+        "Check the status of an approved refund"
+      ],
+      "citation": "ShopNova refund policy and eligibility",
+      "has_draft": true,
+      "reason": "Refunds require human review"
+    },
+    {
+      "id": 8,
+      "category": "billing",
+      "decision": "escalate",
+      "retrieved": [
+        "ShopNova refund policy and eligibility",
+        "Check the status of an approved refund",
+        "I was charged twice for one order"
+      ],
+      "citation": "ShopNova refund policy and eligibility",
+      "has_draft": true,
+      "reason": "Refund over $50"
+    },
+    {
+      "id": 9,
+      "category": "account",
+      "decision": "needs_review",
+      "retrieved": [
+        "Download an invoice or receipt",
+        "Request account deletion and data removal",
+        "Find a guest purchase without an account"
+      ],
+      "citation": "Download an invoice or receipt",
+      "has_draft": true,
+      "reason": "Confidence below 0.85"
+    },
+    {
+      "id": 10,
+      "category": "billing",
+      "decision": "needs_review",
+      "retrieved": [
+        "Upgrade from Free to Pro or Enterprise",
+        "Cancel automatic plan renewal",
+        "Update the payment method for a subscription"
+      ],
+      "citation": "Upgrade from Free to Pro or Enterprise",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 11,
+      "category": "account",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Reset a forgotten password",
+        "Change the email address on your account",
+        "Recover access after losing your phone"
+      ],
+      "citation": "Reset a forgotten password",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 12,
+      "category": "account",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Set up two-factor authentication",
+        "ShopNova app crashes during checkout",
+        "Reset a forgotten password"
+      ],
+      "citation": "Set up two-factor authentication",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 13,
+      "category": "account",
+      "decision": "escalate",
+      "retrieved": [
+        "Request account deletion and data removal",
+        "Change the email address on your account",
+        "Reset a forgotten password"
+      ],
+      "citation": "Request account deletion and data removal",
+      "has_draft": true,
+      "reason": "Privacy request requires human verification"
+    },
+    {
+      "id": 14,
+      "category": "account",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Change the email address on your account",
+        "Reset a forgotten password",
+        "Stop promotional emails"
+      ],
+      "citation": "Change the email address on your account",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 15,
+      "category": "account",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Recover access after losing your phone",
+        "ShopNova refund policy and eligibility",
+        "ShopNova app crashes during checkout"
+      ],
+      "citation": "Recover access after losing your phone",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 16,
+      "category": "orders",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Cancel an order before it ships",
+        "Change the shipping address before dispatch",
+        "Arrange pickup after a missed delivery"
+      ],
+      "citation": "Cancel an order before it ships",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 17,
+      "category": "orders",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Start a return for an unwanted item",
+        "Replace a missing return label",
+        "Arrange pickup after a missed delivery"
+      ],
+      "citation": "Start a return for an unwanted item",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 18,
+      "category": "orders",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "Exchange an item for a different version",
+        "The wrong product was in my box",
+        "Replace a missing return label"
+      ],
+      "citation": "Exchange an item for a different version",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 19,
+      "category": "shipping",
+      "decision": "needs_review",
+      "retrieved": [
+        "Report an item damaged on arrival",
+        "The wrong product was in my box",
+        "Arrange pickup after a missed delivery"
+      ],
+      "citation": "Report an item damaged on arrival",
+      "has_draft": true,
+      "reason": "Confidence below 0.85"
+    },
+    {
+      "id": 20,
+      "category": "orders",
+      "decision": "auto_resolve",
+      "retrieved": [
+        "The wrong product was in my box",
+        "Report an item damaged on arrival",
+        "Exchange an item for a different version"
+      ],
+      "citation": "The wrong product was in my box",
+      "has_draft": true,
+      "reason": "High-confidence routine request"
+    },
+    {
+      "id": 21,
+      "category": "product",
+      "decision": "needs_review",
+      "retrieved": [
+        "Check product warranty coverage",
+        "ShopNova refund policy and eligibility",
+        "ShopNova app crashes during checkout"
+      ],
+      "citation": "Check product warranty coverage",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 22,
+      "category": "product",
+      "decision": "needs_review",
+      "retrieved": [
+        "Set up NovaBuds wireless earbuds",
+        "Update a NovaSound speaker",
+        "Choose a replacement charging cable"
+      ],
+      "citation": "Set up NovaBuds wireless earbuds",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 23,
+      "category": "product",
+      "decision": "needs_review",
+      "retrieved": [
+        "Check USB-C dock compatibility with a laptop",
+        "Product pages show a blank screen",
+        "Choose a replacement charging cable"
+      ],
+      "citation": "Check USB-C dock compatibility with a laptop",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 24,
+      "category": "product",
+      "decision": "needs_review",
+      "retrieved": [
+        "Choose a replacement charging cable",
+        "Check USB-C dock compatibility with a laptop",
+        "Check product warranty coverage"
+      ],
+      "citation": "Choose a replacement charging cable",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 25,
+      "category": "product",
+      "decision": "needs_review",
+      "retrieved": [
+        "Find a device model or serial number",
+        "Check product warranty coverage",
+        "The wrong product was in my box"
+      ],
+      "citation": "Find a device model or serial number",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 26,
+      "category": "technical",
+      "decision": "escalate",
+      "retrieved": [
+        "ShopNova app crashes during checkout",
+        "Fix a checkout error in the browser",
+        "ShopNova refund policy and eligibility"
+      ],
+      "citation": "ShopNova app crashes during checkout",
+      "has_draft": true,
+      "reason": "Software issue requires technical support"
+    },
+    {
+      "id": 27,
+      "category": "technical",
+      "decision": "needs_review",
+      "retrieved": [
+        "Fix a checkout error in the browser",
+        "ShopNova app crashes during checkout",
+        "Find a guest purchase without an account"
+      ],
+      "citation": "Fix a checkout error in the browser",
+      "has_draft": true,
+      "reason": "Outside automatic resolution policy"
+    },
+    {
+      "id": 28,
+      "category": "billing",
+      "decision": "needs_review",
+      "retrieved": [
+        "What to do when payment is declined",
+        "I was charged twice for one order",
+        "Fix a checkout error in the browser"
+      ],
+      "citation": "What to do when payment is declined",
+      "has_draft": true,
+      "reason": "Confidence below 0.85"
+    },
+    {
+      "id": 29,
+      "category": "billing",
+      "decision": "needs_review",
+      "retrieved": [
+        "A promo code will not apply",
+        "What to do when payment is declined",
+        "Fix a checkout error in the browser"
+      ],
+      "citation": "A promo code will not apply",
+      "has_draft": true,
+      "reason": "Confidence below 0.85"
+    },
+    {
+      "id": 30,
+      "category": "technical",
+      "decision": "escalate",
+      "retrieved": [
+        "Product pages show a blank screen",
+        "Fix a checkout error in the browser",
+        "ShopNova app crashes during checkout"
+      ],
+      "citation": "Product pages show a blank screen",
+      "has_draft": true,
+      "reason": "Software issue requires technical support"
+    }
+  ]
+}

@@ -26,7 +26,17 @@ Give me a refund -> billing, medium, neutral, 0.92
 Change my delivery address -> shipping, medium, neutral, 0.92
 Return an unwanted item -> orders, low, neutral, 0.94
 Warranty or compatibility questions -> product, low, neutral, 0.95
-App closes during checkout -> technical, high, frustrated, 0.96"""
+App closes during checkout -> technical, high, frustrated, 0.96
+
+Resolve overlapping topics by the action the customer needs:
+* Purchase documents (receipts, tax invoices, proof of payment) -> billing.
+* Broken, damaged or incorrect contents after opening a delivery -> orders.
+* Before purchase, rejected cards, failed payment authorization and invalid coupons
+  or discount codes in checkout -> technical. After purchase, disputed charges -> billing.
+
+Read the whole message for sentiment, even when the subject sounds routine.
+Explicit outrage (angry, furious, livid, unacceptable) means angry, high priority.
+A request to speak to a person needs review. Set confidence below 0.85 in that case."""
 
 DRAFT = """Choose one help center paragraph to answer the customer's PRIMARY problem.
 A relevant article can help even if another concern needs a human. For example, if a

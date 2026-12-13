@@ -1,3 +1,4 @@
+import os
 from unittest.mock import Mock
 
 import pytest
@@ -70,3 +71,23 @@ def test_redaction_before_inference():
         redact("a@example.test +1 (555) 555-0199 or 4111 1111 1111 1111")
         == "[EMAIL] [PHONE] or [CARD]"
     )
+
+
+@pytest.mark.skipif(
+    os.getenv("RUN_OLLAMA_TESTS") != "1", reason="Enable local Ollama via RUN_OLLAMA_TESTS=1"
+)
+@pytest.mark.parametrize(
+    "subject,body,expected",
+    [
+        ("Delivery estimate", "How long will standard shipping take to reach me?", "shipping"),
+        ("Double charge", "My statement shows two charges for the same purchase.", "billing"),
+        ("Sign-in help", "I forgot my password. Can you help me reset it?", "account"),
+        ("Exchange request", "Can I exchange my blue case for a black one?", "orders"),
+        ("Warranty coverage", "How long is the warranty on your Bluetooth speakers?", "product"),
+        ("App quits", "Every time I try to pay the app crashes.", "technical"),
+    ],
+)
+def test_live_ticket_category(subject, body, expected):
+    result, tokens = prompts.classify(subject, body)
+    assert result.category == expected
+    assert tokens > 0

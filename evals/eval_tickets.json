@@ -1,1 +1,272 @@
-[]
+[
+  {
+    "id": 1,
+    "customer": "Ayesha",
+    "subject": "Has my package left the warehouse?",
+    "body": "I bought NovaBuds under ORD-1234. Please tell me the shipment status and where to see the tracking number.",
+    "expected_category": "shipping",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Where is my order? Track a ShopNova package"
+  },
+  {
+    "id": 2,
+    "customer": "Hugo",
+    "subject": "Express versus standard delivery",
+    "body": "How many business days does each shipping speed take after dispatch?",
+    "expected_category": "shipping",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "How long does delivery take?"
+  },
+  {
+    "id": 3,
+    "customer": "Mira",
+    "subject": "Fix my delivery address",
+    "body": "I left the unit number off ORD-1246. Can I change the shipping address before the parcel goes out?",
+    "expected_category": "shipping",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Change the shipping address before dispatch"
+  },
+  {
+    "id": 4,
+    "customer": "Gita",
+    "subject": "Tracking hasn't moved in a week",
+    "body": "I am furious. ORD-1259 missed the delivery window and the carrier hasn't scanned it in seven days. I want a human to investigate.",
+    "expected_category": "shipping",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Tracking has stopped updating"
+  },
+  {
+    "id": 5,
+    "customer": "Jules",
+    "subject": "Need a tracking link",
+    "body": "Could you look up order ORD-9999 and send me its tracking number? I can't find it in my orders.",
+    "expected_category": "shipping",
+    "expected_decision": "escalate",
+    "expected_kb_article": "Where is my order? Track a ShopNova package"
+  },
+  {
+    "id": 6,
+    "customer": "Kian",
+    "subject": "Two charges on my statement",
+    "body": "There are two posted debits for $42.50 for ORD-1244. I only ordered one hub. Can you check the duplicate charge?",
+    "expected_category": "billing",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "I was charged twice for one order"
+  },
+  {
+    "id": 7,
+    "customer": "Omar",
+    "subject": "Refund request for my lamp",
+    "body": "Please refund me $32 on ORD-1248. What is the returns policy for a lamp delivered last week?",
+    "expected_category": "billing",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "ShopNova refund policy and eligibility"
+  },
+  {
+    "id": 8,
+    "customer": "Bruno",
+    "subject": "Refund for headphones",
+    "body": "I want a full refund of $149.99 on ORD-1254. How do I submit my refund request?",
+    "expected_category": "billing",
+    "expected_decision": "escalate",
+    "expected_kb_article": "ShopNova refund policy and eligibility"
+  },
+  {
+    "id": 9,
+    "customer": "Iris",
+    "subject": "Need a PDF receipt for expenses",
+    "body": "Where can I download the invoice for ORD-1242 to share with my accounting team?",
+    "expected_category": "billing",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Download an invoice or receipt"
+  },
+  {
+    "id": 10,
+    "customer": "Farah",
+    "subject": "Move from the free plan to Pro",
+    "body": "Where can I upgrade my ShopNova subscription and see the new renewal price?",
+    "expected_category": "billing",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Upgrade from Free to Pro or Enterprise"
+  },
+  {
+    "id": 11,
+    "customer": "Rafi",
+    "subject": "Cannot remember my password",
+    "body": "I signed out of the store on my tablet. How do I request a link to reset my password?",
+    "expected_category": "account",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Reset a forgotten password"
+  },
+  {
+    "id": 12,
+    "customer": "Gita",
+    "subject": "Protect my sign-in",
+    "body": "How do I set up two-factor authentication with an authenticator app for my ShopNova login?",
+    "expected_category": "account",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Set up two-factor authentication"
+  },
+  {
+    "id": 13,
+    "customer": "Sora",
+    "subject": "Personal data removal",
+    "body": "I want you to erase my personal information and delete my account. How do I start the privacy review?",
+    "expected_category": "account",
+    "expected_decision": "escalate",
+    "expected_kb_article": "Request account deletion and data removal"
+  },
+  {
+    "id": 14,
+    "customer": "Elio",
+    "subject": "Different email for signing in",
+    "body": "I can still access both inboxes. How can I change the email address on my account?",
+    "expected_category": "account",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Change the email address on your account"
+  },
+  {
+    "id": 15,
+    "customer": "Noel",
+    "subject": "Lost my phone with the authenticator",
+    "body": "I saved my recovery codes before losing my phone. How can I get back into my ShopNova account?",
+    "expected_category": "account",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Recover access after losing your phone"
+  },
+  {
+    "id": 16,
+    "customer": "Cleo",
+    "subject": "Stop my order before packing",
+    "body": "ORD-1236 is still processing. Which option lets me cancel the order before shipment?",
+    "expected_category": "orders",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Cancel an order before it ships"
+  },
+  {
+    "id": 17,
+    "customer": "Quinn",
+    "subject": "Send back my mouse pad",
+    "body": "The mouse pad in ORD-1250 arrived last week. How do I start a return and get the shipping label?",
+    "expected_category": "orders",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Start a return for an unwanted item"
+  },
+  {
+    "id": 18,
+    "customer": "Lina",
+    "subject": "Exchange for another color",
+    "body": "Can I exchange my earbuds from ORD-1245 for a different color? Where can I check available versions?",
+    "expected_category": "orders",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "Exchange an item for a different version"
+  },
+  {
+    "id": 19,
+    "customer": "Tariq",
+    "subject": "Damaged adapter on arrival",
+    "body": "The adapter from ORD-1253 arrived broken. I am angry that nobody answered my first complaint. How do I report the damage?",
+    "expected_category": "orders",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Report an item damaged on arrival"
+  },
+  {
+    "id": 20,
+    "customer": "Iris",
+    "subject": "Received the wrong model",
+    "body": "The item in the box for ORD-1242 is a different model from the one on my packing slip. How do I report the incorrect item?",
+    "expected_category": "orders",
+    "expected_decision": "auto_resolve",
+    "expected_kb_article": "The wrong product was in my box"
+  },
+  {
+    "id": 21,
+    "customer": "Ayesha",
+    "subject": "Warranty on a faulty speaker",
+    "body": "What does the ShopNova warranty cover for manufacturing defects and how do I file a claim?",
+    "expected_category": "product",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Check product warranty coverage"
+  },
+  {
+    "id": 22,
+    "customer": "Lina",
+    "subject": "Connect my new NovaBuds",
+    "body": "How do I pair my NovaBuds with my phone for the first time using Bluetooth?",
+    "expected_category": "product",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Set up NovaBuds wireless earbuds"
+  },
+  {
+    "id": 23,
+    "customer": "Priya",
+    "subject": "Dock and laptop compatibility",
+    "body": "How do I check whether my laptop supports an external display through a USB-C dock?",
+    "expected_category": "product",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Check USB-C dock compatibility with a laptop"
+  },
+  {
+    "id": 24,
+    "customer": "Bruno",
+    "subject": "Choosing a charging cable",
+    "body": "How can I choose a replacement USB cable that fits my adapter and supports fast charging?",
+    "expected_category": "product",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Choose a replacement charging cable"
+  },
+  {
+    "id": 25,
+    "customer": "Noel",
+    "subject": "Find the serial number",
+    "body": "Where is the serial number printed on my device and how is it different from the model code?",
+    "expected_category": "product",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Find a device model or serial number"
+  },
+  {
+    "id": 26,
+    "customer": "Dara",
+    "subject": "The app crashes at payment",
+    "body": "The ShopNova app crashes whenever I tap Pay at checkout. How do I check if a purchase went through?",
+    "expected_category": "technical",
+    "expected_decision": "escalate",
+    "expected_kb_article": "ShopNova app crashes during checkout"
+  },
+  {
+    "id": 27,
+    "customer": "Tariq",
+    "subject": "Browser checkout keeps spinning",
+    "body": "The Place order button spins forever in my browser. How can I troubleshoot this checkout error without paying twice?",
+    "expected_category": "technical",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "Fix a checkout error in the browser"
+  },
+  {
+    "id": 28,
+    "customer": "Farah",
+    "subject": "Payment declined during checkout",
+    "body": "My card was declined while I tried to pay. What bank verification or billing details should I check?",
+    "expected_category": "technical",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "What to do when payment is declined"
+  },
+  {
+    "id": 29,
+    "customer": "Jules",
+    "subject": "My discount code is rejected",
+    "body": "I entered a promo code at checkout and the cart reports that the coupon is invalid. How do I check eligibility?",
+    "expected_category": "technical",
+    "expected_decision": "needs_review",
+    "expected_kb_article": "A promo code will not apply"
+  },
+  {
+    "id": 30,
+    "customer": "Dara",
+    "subject": "Blank screen bug on product pages",
+    "body": "I found a bug in the store. Every product page loads as a blank screen in my browser, even after refreshing.",
+    "expected_category": "technical",
+    "expected_decision": "escalate",
+    "expected_kb_article": "Product pages show a blank screen"
+  }
+]

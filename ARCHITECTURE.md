@@ -24,7 +24,7 @@ LangGraph runs six nodes in order.
 - `backend/app/` holds the API, graph, data services, database models and fictional seed data.
 - `backend/tests/` holds API, database and agent tests. PostgreSQL tests use temporary schemas.
 - `frontend/` contains the Next.js App Router dashboard, TypeScript components, Tailwind styling and Recharts chart.
-- `evals/` contains placeholders for the evaluation suite.
+- `evals/` contains 30 labeled ShopNova tickets, a command-line runner, baseline and tuned predictions, and a [comparison report](evals/results.md). The runner calls the production graph via `backend/app/services/eval_service.py`. It copies the seeded article vectors into a temporary PostgreSQL schema, seeds fictional order data there and rolls back each case before starting the next.
 
 ## Dashboard and metrics
 
