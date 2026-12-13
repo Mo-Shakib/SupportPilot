@@ -12,7 +12,7 @@ def test_schema_and_vector_search(db):
     schema = connection.get_execution_options()["schema_translate_map"][None]
     assert set(inspect(connection).get_table_names(schema=schema)) == {
         "tenants", "users", "customers", "orders", "kb_articles", "tickets",
-        "ticket_messages", "agent_runs", "audit_logs", "feedback",
+        "ticket_messages", "agent_runs", "audit_logs", "feedback", "refund_requests",
     }
 
     db.add(Tenant(id=1, name="ShopNova", slug="shopnova"))

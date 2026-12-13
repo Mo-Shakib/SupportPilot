@@ -1,6 +1,6 @@
 # SupportPilot
 
-Support teams spend hours answering routine questions while complex tickets wait for attention. SupportPilot is a local-first demo for ShopNova, a fictional electronics store, designed to triage tickets, draft replies from help articles and order records, and route sensitive cases to a person for review. The planned stack combines FastAPI and LangGraph with Ollama, PostgreSQL with pgvector, Redis, and a Next.js dashboard.
+Support teams spend hours answering routine questions while complex tickets wait for attention. SupportPilot is a local-first demo for ShopNova, a fictional electronics store. It uses FastAPI, LangGraph, Ollama, and PostgreSQL with pgvector to triage tickets, draft replies from help articles and order records, and route sensitive cases to a person for review.
 
 ## Local setup
 
@@ -65,9 +65,17 @@ cd backend
 python -m uvicorn app.main:app --reload
 ```
 
-On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`, enables pgvector, and creates any of the ten tables that are missing. Restarting preserves existing rows. Schema changes to existing tables will require migrations.
+On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`, enables pgvector, and creates missing tables, including `refund_requests`. Restarting preserves existing rows. Schema changes to existing tables will require migrations.
 
-Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. Only the health endpoint is implemented at this stage. See [the architecture notes](ARCHITECTURE.md) for the planned workflow.
+Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. From a second terminal, run the agent on the first seeded tracking ticket.
+
+```sh
+curl -fsS -X POST http://localhost:8000/api/tickets/1/run-agent | python3 -m json.tool
+```
+
+The response includes triage, confidence, a numbered draft and source title, the decision and reason, tools used, chat token count and latency. Each ticket's first completed run is saved. Repeating the POST returns that result without creating a second reply. Try ticket 2 for a password reset or ticket 22 for a large refund review on a fresh seed.
+
+This local endpoint is scoped to ShopNova and has no authentication yet. Keep it on localhost. Automatic resolution records a message in the demo database. No emails are sent and no payments are made. See [the architecture notes](ARCHITECTURE.md) for the decision rules.
 
 After the first startup, run the PostgreSQL tests from the repository root with the virtual environment active. Each test creates a separate schema inside a transaction that rolls back on exit.
 

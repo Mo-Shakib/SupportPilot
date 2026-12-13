@@ -23,7 +23,7 @@ def db():
             connection.execute(CreateSchema(schema))
             connection.execution_options(schema_translate_map={None: schema})
             Base.metadata.create_all(connection)
-            with Session(connection) as session:
+            with Session(connection, join_transaction_mode="create_savepoint") as session:
                 yield session
     finally:
         engine.dispose()

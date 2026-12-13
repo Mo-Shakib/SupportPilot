@@ -10,3 +10,4 @@ class Settings(BaseSettings):
     )
 
     database_url: str
+    ollama_model: str = "llama3.2:3b"

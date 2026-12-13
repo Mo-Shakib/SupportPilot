@@ -175,3 +175,19 @@ class Feedback(Base):
     human_edited: Mapped[bool] = mapped_column(server_default="false")
     rating: Mapped[str]
     note: Mapped[str | None]
+
+
+class RefundRequest(Timestamped, Base):
+    """An internal request for a reviewer. No payment is executed."""
+
+    __tablename__ = "refund_requests"
+    __table_args__ = (
+        CheckConstraint("amount > 0", name="positive_refund_amount"),
+        CheckConstraint("status IN ('pending', 'approved', 'rejected')", name="valid_refund_status"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id"), unique=True)
+    amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    reason: Mapped[str]
+    status: Mapped[str] = mapped_column(server_default="pending")
