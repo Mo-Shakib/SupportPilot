@@ -4,7 +4,7 @@ Support teams spend hours answering routine questions while complex tickets wait
 
 ## Cloud demo
 
-Follow the [cloud setup guide](CLOUD_SETUP.md) to seed Neon, configure Gemini and Upstash, and deploy the API on Render and the dashboard on Vercel. The cloud demo limits new agent runs to 100 per UTC day. Render's [free service](https://render.com/docs/free) sleeps after 15 minutes without traffic. The first request can take about a minute.
+Follow the [cloud setup guide](CLOUD_SETUP.md) to seed Neon, configure Gemini or [Groq](CLOUD_SETUP.md#use-groq-on-render) with Upstash, and deploy the API on Render and the dashboard on Vercel. Groq uses PostgreSQL text search by default and works without a Gemini key. The cloud demo limits new agent runs to 100 per UTC day. Render's [free service](https://render.com/docs/free) sleeps after 15 minutes without traffic. The first request can take about a minute.
 
 ## Local setup
 

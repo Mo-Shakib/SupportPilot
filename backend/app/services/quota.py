@@ -11,11 +11,16 @@ DAILY_LIMIT = 100
 
 
 def reserve_run(settings: ModelSettings) -> None:
-    if settings.llm_provider != "gemini":
+    if settings.llm_provider == "ollama":
         return
     url = settings.upstash_redis_rest_url.rstrip("/")
     token = settings.upstash_redis_rest_token
-    if not url.startswith("https://") or not token or not settings.gemini_api_key:
+    if (
+        not url.startswith("https://")
+        or not token
+        or (settings.llm_provider == "groq" and not settings.groq_api_key)
+        or (settings.embedding_name == "gemini-embedding-2" and not settings.gemini_api_key)
+    ):
         raise HTTPException(503, "Cloud model or quota is not configured")
 
     key = f"supportpilot:agent:{datetime.now(UTC).date()}"

@@ -1,12 +1,40 @@
 # Deploy the ShopNova demo
 
-Use the existing GitHub repository, a separate Neon database, an Upstash counter, and a free-tier Gemini project. Render runs FastAPI and Vercel runs Next.js. Your local Docker database, Ollama models and passwords stay separate.
+Use the existing GitHub repository, a separate Neon database, an Upstash counter and either Groq or Gemini. Render runs FastAPI and Vercel runs Next.js. Your local Docker database, Ollama models and passwords stay separate.
 
-**Use fictional data only.** Gemini receives redacted ticket text, article content and selected order facts. Redaction cannot guarantee anonymity. Google lists free-tier data as eligible for product improvement on its [pricing page](https://ai.google.dev/gemini-api/docs/pricing). Keep billing disabled, choose free plans and check the quotas in each dashboard before deploying. This is a personal demo.
+**Use fictional data only.** The selected chat provider receives redacted ticket text, article content and selected order facts. Redaction cannot guarantee anonymity. Google lists free-tier data as eligible for product improvement on its [pricing page](https://ai.google.dev/gemini-api/docs/pricing). Keep billing disabled, choose free plans and check the quotas in each dashboard before deploying. This is a personal demo.
+
+## Use Groq on Render
+
+**Existing service** — Push the Groq commit and wait for CI to pass. In Render, open the backend service's **Environment** page. Keep the existing `DATABASE_URL`, `JWT_SECRET`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Set the following values using a private key from [Groq Console](https://console.groq.com/keys).
+
+```dotenv
+PYTHON_VERSION=3.11.15
+LLM_PROVIDER=groq
+GROQ_API_KEY=replace-with-your-private-key
+GROQ_MODEL=openai/gpt-oss-20b
+GROQ_RETRIEVAL=postgres
+```
+
+Save and deploy the latest commit. If the build used Python 3.14, clear the build cache and confirm the new log shows Python 3.11.15. If a Blueprint manages the service, update its provider settings in the managing YAML too, so a future sync preserves your selection. Keep keys in Render and use `sync: false` in YAML.
+
+Existing Neon articles are searchable immediately. PostgreSQL ranks matches in the title and body, including articles with existing vectors. No Gemini key, reseeding or Vercel change is required when the API URL stays the same. To switch back, restore the previous provider and its settings. Groq text search leaves existing vectors intact. New text-only articles need embeddings before they can appear in vector search.
+
+**Fresh deployment** — Follow steps 1 and 2 below with Groq Console in place of Google AI Studio. In step 3, use this command after installing the Python dependencies.
+
+```sh
+(cd backend && python -m app.seed.cloud --provider groq)
+```
+
+Only the Neon URL is requested. This loads the articles for text search and generates the same kind of private cloud credentials. In step 4, choose [render.groq.yaml](render.groq.yaml) as the [Blueprint Path](https://render.com/docs/infrastructure-as-code) and supply `GROQ_API_KEY` in place of `GEMINI_API_KEY`. Use only one Blueprint. Continue with steps 5 and 6.
+
+**Optional vector search** — If Neon already holds Gemini article embeddings, set `GROQ_RETRIEVAL=gemini` and supply `GEMINI_API_KEY` alongside `GROQ_API_KEY`. For a fresh vector database, use the default Gemini seed in step 3. With this setting, Groq handles triage and draft selection while Gemini embeds queries and articles.
+
+The default [Groq model](https://console.groq.com/docs/model/openai/gpt-oss-20b) supports [strict structured outputs](https://console.groq.com/docs/structured-outputs). Choose a model with that capability if overriding it. Check [Groq rate limits](https://console.groq.com/docs/rate-limits) separately from the shared 100-run allowance. A typical run uses two Groq calls.
 
 ## 1. Publish the code
 
-From the repository root, push the Phase 10 commit if it is still local.
+From the repository root, push the latest commit if it is still local.
 
 ```sh
 git status --short --branch
@@ -39,7 +67,7 @@ Paste the **Neon connection string** and **Gemini key** at the two hidden prompt
 
 The command enables [pgvector](https://neon.com/docs/extensions/pgvector), creates tables, embeds 40 articles in four batches and loads 20 customers, 30 orders, 30 tickets and three users. Wait for **ShopNova ready**. Keep the generated `backend/.demo.cloud.env` file private and back it up securely. It contains separate agent, viewer and admin passwords. Rerunning checks the same passwords, refreshes the demo articles and preserves ticket progress. Reuse the credentials file on subsequent runs.
 
-Cloud retrieval uses 768-dimensional [Gemini embeddings](https://ai.google.dev/gemini-api/docs/embeddings). Local Ollama vectors are excluded from cloud searches. Run the cloud seed against a dedicated database to avoid replacing local articles.
+Gemini retrieval uses 768-dimensional [Gemini embeddings](https://ai.google.dev/gemini-api/docs/embeddings). Local Ollama vectors are excluded from Gemini vector searches. Run the cloud seed against a dedicated database to avoid replacing local articles.
 
 ## 4. Deploy FastAPI on Render
 
@@ -94,6 +122,6 @@ Run a **new** ticket and look for `supportpilot.run` with six child spans in Lan
 
 - **HTTP 429, demo limit reached** means the shared 100-run allowance has been consumed for this UTC day. The [Upstash transaction](https://upstash.com/docs/redis/features/restapi) counts a new run before inference. Failed attempts count too. Reopening or retrying an already completed run reuses its saved result.
 - **HTTP 503, demo quota temporarily unavailable** means the counter could not be verified. Check both Upstash REST settings and write permissions. Inference pauses while the counter is unavailable.
-- **Model or search unavailable** means you should check AI Studio model access and remaining quota. A typical run uses two generation calls and one embedding request. Seeding, article publishing and direct searches also use embeddings outside the agent cap. Provider quotas can run out earlier. The dashboard assumes free-tier cost and does not read billing data.
+- **Model or search unavailable** means you should check the selected provider's model access, API key and remaining quota. Gemini vector search uses one embedding request per search. Seeding, article publishing and direct vector searches also use embeddings outside the agent cap. Provider quotas can run out earlier. The dashboard assumes free-tier cost and does not read billing data.
 - **Empty queue or no search results** can indicate that Render points to a different Neon database. Check the project, branch and database name against the connection used for seeding.
 - **Login fails** if you use the local demo password in the cloud. Check the cloud credentials file, workspace and Render service status. Sessions expire after 30 minutes.

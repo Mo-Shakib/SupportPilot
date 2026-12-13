@@ -21,6 +21,9 @@ def seed_kb(db: Session, articles: list[dict]) -> int:
         if row is None:
             row = KBArticle(tenant_id=tenant_id, title=title)
             db.add(row)
+        elif article.get("embedding_model") == "postgres":
+            # Text search can use existing articles without replacing vectors or edits.
+            continue
         row.category = article["category"]
         row.body = article["body"]
         row.embedding = article["embedding"]
@@ -36,7 +39,7 @@ def main() -> None:
     with Session(get_engine()) as db:
         with db.begin():
             tenant_id = seed_kb(db, articles)
-        print(f"Embedded {len(articles)} ShopNova articles.")
+        print(f"Loaded {len(articles)} ShopNova articles.")
         query = "where is my order"
         print(f"Top results for {query!r}")
         for result in search_knowledge_base(db, query, tenant_id=tenant_id):

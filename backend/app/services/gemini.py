@@ -8,14 +8,11 @@ import httpx
 from pydantic import BaseModel
 
 from ..agent.guardrails import redact
+from ..agent.state import ModelError
 from ..config import ModelSettings
 
 T = TypeVar("T", bound=BaseModel)
 API = "https://generativelanguage.googleapis.com/v1beta/models"
-
-
-class ModelError(ValueError):
-    pass
 
 
 def _post(settings: ModelSettings, method: str, body: dict) -> dict:

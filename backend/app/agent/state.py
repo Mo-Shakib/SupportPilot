@@ -5,6 +5,10 @@ from pydantic import BaseModel, ConfigDict, Field
 Decision = Literal["auto_resolve", "needs_review", "escalate"]
 
 
+class ModelError(ValueError):
+    """A hosted model could not return a usable response."""
+
+
 class Triage(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

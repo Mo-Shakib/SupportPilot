@@ -3,6 +3,7 @@ from httpx import HTTPError
 from ollama import ResponseError
 from pydantic import ValidationError
 
+from ..agent.state import ModelError
 from ..schemas import (
     AgentResult,
     EditDraft,
@@ -14,7 +15,6 @@ from ..schemas import (
     TicketSummary,
 )
 from ..services import review_service
-from ..services.gemini import ModelError
 from ..services.ticket_service import run_agent
 from .deps import Database, Reader, Reviewer
 

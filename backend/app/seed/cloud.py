@@ -1,5 +1,6 @@
 """One-time Neon bootstrap. Read secrets privately, outside the local .env file."""
 
+import argparse
 import os
 from getpass import getpass
 
@@ -18,7 +19,7 @@ from .seed_users import CREDENTIALS, seed_users
 CLOUD_CREDENTIALS = CREDENTIALS.with_name(".demo.cloud.env")
 
 
-def main() -> None:
+def main(provider: str = "gemini") -> None:
     database = getpass("Neon PostgreSQL connection string (hidden): ").strip()
     try:
         url = make_url(database)
@@ -30,10 +31,14 @@ def main() -> None:
         or url.query.get("sslmode") not in {"require", "verify-ca", "verify-full"}
     ):
         raise SystemExit("Use the Neon postgresql:// connection string including sslmode=require.")
-    key = getpass("Gemini API key (hidden): ").strip()
-    if not key:
-        raise SystemExit("Gemini API key is required.")
-    os.environ.update(DATABASE_URL=database, LLM_PROVIDER="gemini", GEMINI_API_KEY=key)
+    if provider == "gemini":
+        key = getpass("Gemini API key (hidden): ").strip()
+        if not key:
+            raise SystemExit("Gemini API key is required.")
+        os.environ["GEMINI_API_KEY"] = key
+    else:
+        os.environ["GROQ_RETRIEVAL"] = "postgres"
+    os.environ.update(DATABASE_URL=database, LLM_PROVIDER=provider)
     init_db()
     articles = load_records("kb_articles.json")
     try:
@@ -47,9 +52,11 @@ def main() -> None:
         seed_tickets(db)
         seed_users(db, CLOUD_CREDENTIALS)
     print(
-        f"ShopNova ready. Embedded {len(articles)} articles. Passwords in backend/.demo.cloud.env"
+        f"ShopNova ready. Loaded {len(articles)} articles. Passwords in backend/.demo.cloud.env"
     )
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--provider", choices=["gemini", "groq"], default="gemini")
+    main(parser.parse_args().provider)

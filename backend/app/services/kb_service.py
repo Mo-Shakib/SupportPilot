@@ -1,8 +1,9 @@
+import re
 from functools import lru_cache
 from statistics import fmean
 
 from langchain_ollama import OllamaEmbeddings
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..config import ModelSettings
@@ -15,14 +16,38 @@ def embedding_model() -> OllamaEmbeddings:
     return OllamaEmbeddings(model="nomic-embed-text", client_kwargs={"timeout": 90})
 
 
+def _text_search(db: Session, query: str, tenant_id: int, limit: int) -> list[KBArticle]:
+    """Rank existing article text without requiring a second hosted provider."""
+    words = dict.fromkeys(re.findall(r"\w+", query.lower()))
+    terms = [word for word in words if word != "or" and len(word) <= 100][:80]
+    if not terms:
+        return []
+    search = func.websearch_to_tsquery("english", " OR ".join(terms))
+    title = func.to_tsvector("english", KBArticle.title)
+    body = func.to_tsvector("english", KBArticle.body)
+    rank = 4 * func.ts_rank(title, search) + func.ts_rank(body, search)
+    statement = (
+        select(KBArticle)
+        .where(
+            KBArticle.tenant_id == tenant_id,
+            title.bool_op("@@")(search) | body.bool_op("@@")(search),
+        )
+        .order_by(rank.desc(), KBArticle.id)
+        .limit(limit)
+    )
+    return list(db.scalars(statement))
+
+
 def search_knowledge_base(
     db: Session, query: str, *, tenant_id: int, limit: int = 3
 ) -> list[KBArticle]:
-    """Find the closest embedded help articles within one tenant."""
+    """Find relevant help articles within one tenant."""
     if not query.strip() or limit < 1:
         return []
     settings = ModelSettings()
-    if settings.llm_provider == "gemini":
+    if settings.embedding_name is None:
+        return _text_search(db, query, tenant_id, limit)
+    if settings.embedding_name == "gemini-embedding-2":
         vector = gemini.embed(settings, [f"task: search result | query: {query.strip()}"])[0]
     else:
         vector = embedding_model().embed_query(f"search_query: {query.strip()}")
@@ -42,7 +67,11 @@ def search_knowledge_base(
 def embed_articles(articles: list[dict]) -> None:
     """Tag the vectors at creation so equal dimensions cannot mix model spaces."""
     settings = ModelSettings()
-    if settings.llm_provider == "gemini":
+    if settings.embedding_name is None:
+        for article in articles:
+            article.update(embedding=None, embedding_model="postgres")
+        return
+    if settings.embedding_name == "gemini-embedding-2":
         for offset in range(0, len(articles), 10):
             batch = articles[offset : offset + 10]
             texts = [

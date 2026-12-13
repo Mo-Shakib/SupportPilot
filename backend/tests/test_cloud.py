@@ -212,3 +212,133 @@ def test_invalid_cloud_embedding_rejected(cloud, vectors):
     cloud.return_value = reply({"embeddings": [{"values": v} for v in vectors]})
     with pytest.raises(gemini.ModelError):
         gemini.embed(ModelSettings(), ["test"])
+
+
+@pytest.fixture
+def groq_cloud(cloud, monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-20b")
+    monkeypatch.setenv("GROQ_RETRIEVAL", "postgres")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("LANGFUSE_BASE_URL", "disabled")
+    return cloud
+
+
+def groq_reply(value):
+    return reply(
+        {
+            "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(value)}}],
+            "usage": {"total_tokens": 27},
+        }
+    )
+
+
+def test_groq_cloud_seed_graph_and_retry(db, groq_cloud, tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        bootstrap, "getpass", Mock(side_effect=["postgresql://example.test/db?sslmode=require"])
+    )
+    monkeypatch.setattr(bootstrap, "CLOUD_CREDENTIALS", tmp_path / "demo.env")
+    monkeypatch.setattr(bootstrap, "init_db", Mock())
+    monkeypatch.setattr(bootstrap, "get_engine", db.connection)
+    bootstrap.main("groq")
+    groq_cloud.assert_not_called()
+    assert db.scalar(select(func.count(KBArticle.id)).filter_by(embedding=None)) == 40
+
+    ticket = db.scalar(select(Ticket).order_by(Ticket.id))
+    ticket.subject = "Track a ShopNova package"
+    ticket.body = "Tracking for ORD-1234? Email jane@example.test"
+    groq_cloud.side_effect = [
+        reply([{"result": 1}, {"result": 1}]),
+        groq_reply(dict(category="shipping", priority="low", sentiment="neutral", confidence=0.97)),
+        groq_reply({"article": 1, "paragraph": 1}),
+    ]
+    result = run_agent(db, ticket.id, ticket.tenant_id)
+    assert result.citation == "Where is my order? Track a ShopNova package"
+    assert result.tokens_used == 54 and result.decision == "auto_resolve"
+    assert run_agent(db, ticket.id, ticket.tenant_id) == result
+    quota, triage, draft = groq_cloud.call_args_list
+    assert quota.args[0].endswith("/multi-exec")
+    for call, name in [(triage, "Triage"), (draft, "DraftSelection")]:
+        assert call.args[0] == "https://api.groq.com/openai/v1/chat/completions"
+        assert call.kwargs["headers"] == {"Authorization": "Bearer test-groq"}
+        body = call.kwargs["json"]
+        assert "jane@example.test" not in str(body)
+        assert body["model"] == "openai/gpt-oss-20b"
+        output = body["response_format"]["json_schema"]
+        assert output["name"] == name and output["strict"]
+        assert output["schema"]["additionalProperties"] is False
+        assert set(output["schema"]["properties"]) == set(output["schema"]["required"])
+
+
+def test_groq_text_search_keeps_vectors_and_filters_tenants(db, groq_cloud):
+    from app.models import Tenant
+    from app.seed.seed_kb import seed_kb
+    from app.services import kb_service
+
+    article = dict(title="Parcel tracking", body="Find your package", category="shipping")
+    tenant_id = seed_kb(
+        db, [dict(article, embedding=[1.0] * 768, embedding_model="gemini-embedding-2")]
+    )
+    db.flush()
+    kb_service.embed_articles([article])
+    seed_kb(db, [article])
+    other = Tenant(name="Private", slug="private")
+    db.add(other)
+    db.flush()
+    db.add(KBArticle(tenant_id=other.id, **article))
+    db.flush()
+    hits = kb_service.search_knowledge_base(db, "package tracking", tenant_id=tenant_id)
+    assert len(hits) == 1 and hits[0].tenant_id == tenant_id
+    assert hits[0].embedding_model == "gemini-embedding-2" and hits[0].embedding is not None
+    assert not kb_service.search_knowledge_base(db, "unrelated", tenant_id=tenant_id)
+    groq_cloud.assert_not_called()
+
+
+def test_groq_can_use_existing_gemini_embeddings(db, groq_cloud, monkeypatch):
+    from app.services import kb_service
+
+    monkeypatch.setenv("GROQ_RETRIEVAL", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "embedding-only")
+    groq_cloud.return_value = reply({"embeddings": [{"values": [1.0] * 768}]})
+    article = dict(title="Tracking", category="shipping", body="Open orders.", keywords=[])
+    kb_service.embed_articles([article])
+    assert article["embedding_model"] == "gemini-embedding-2"
+    kb_service.search_knowledge_base(db, "tracking", tenant_id=1)
+    assert groq_cloud.call_count == 2
+    for call in groq_cloud.call_args_list:
+        assert call.args[0].endswith("gemini-embedding-2:batchEmbedContents")
+        assert call.kwargs["headers"] == {"x-goog-api-key": "embedding-only"}
+
+
+def test_groq_quota_and_credentials(groq_cloud):
+    for settings in [
+        ModelSettings(groq_api_key=None),
+        ModelSettings(groq_retrieval="gemini", gemini_api_key=None),
+    ]:
+        with pytest.raises(HTTPException) as error:
+            reserve_run(settings)
+        assert error.value.status_code == 503
+    groq_cloud.assert_not_called()
+    groq_cloud.return_value = reply([{"result": 101}, {"result": 1}])
+    with pytest.raises(HTTPException) as error:
+        reserve_run(ModelSettings())
+    assert error.value.status_code == 429
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        reply({"choices": []}),
+        reply({"choices": [{"finish_reason": "length", "message": {"content": "{}"}}]}),
+        groq_reply({"category": "invented"}),
+    ],
+)
+def test_groq_invalid_response_blocked(groq_cloud, response):
+    from app.agent import prompts
+    from app.agent.state import ModelError
+
+    groq_cloud.return_value = response
+    with pytest.raises(ModelError):
+        prompts.classify("Shipping", "Where is my order?")
+    groq_cloud.assert_called_once()
