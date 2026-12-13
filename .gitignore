@@ -240,3 +240,6 @@ next-env.d.ts
 
 # Framework-generated local guidance from next dev
 /frontend/AGENTS.md
+
+# Local video production files
+/remotion-video/

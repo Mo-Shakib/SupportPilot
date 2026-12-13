@@ -2,6 +2,8 @@
 
 Support teams spend hours answering routine questions while complex tickets wait for attention. SupportPilot is a local-first demo for ShopNova, a fictional electronics store. It uses FastAPI, LangGraph, Ollama, and PostgreSQL with pgvector to triage tickets, draft replies from help articles and order records, and route sensitive cases to a person for review.
 
+[**Watch the SupportPilot demo on YouTube (1:34)**](https://youtu.be/GTdQY9fA8HY) to see how the agent handles order tracking, a refund request, and a checkout crash.
+
 ## How it works
 
 [![An agent starts a ticket run. SupportPilot classifies the request, retrieves articles, checks records, drafts a cited reply and applies guardrails before choosing automatic resolution, human review or escalation.](docs/ticket-workflow.svg)](docs/ticket-workflow.svg)
