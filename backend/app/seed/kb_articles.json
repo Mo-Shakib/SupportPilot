@@ -1,1 +1,404 @@
-[]
+[
+  {
+    "title": "Where is my order? Track a ShopNova package",
+    "category": "shipping",
+    "keywords": [
+      "tracking",
+      "order status",
+      "shipment",
+      "tracking number"
+    ],
+    "body": "Open Orders in your ShopNova account and select the order number from your confirmation email. Look for the status beside each item. Processing means our warehouse is preparing the order. Once it shows Shipped, choose Track package to see the carrier, tracking number and latest scan.\n\nFor guest orders, follow View order in the confirmation email. A new tracking number can take up to 24 hours to show movement. If the page stays blank after that, contact support with your order number so we can check the handoff."
+  },
+  {
+    "title": "How long does delivery take?",
+    "category": "shipping",
+    "keywords": [
+      "delivery time",
+      "shipping estimate",
+      "business days"
+    ],
+    "body": "Enter your postal code at checkout to see the available delivery dates before paying. Standard shipping usually takes three to five business days after dispatch. Express shipping usually takes one to two business days after dispatch. Warehouse processing typically adds one business day.\n\nFor an existing order, open Orders and select Delivery details. The estimate there reflects the destination and shipping option you chose. Weekends and local holidays can affect the estimate. If the last estimated date has passed, send support the order number and latest carrier update."
+  },
+  {
+    "title": "Change the shipping address before dispatch",
+    "category": "shipping",
+    "keywords": [
+      "address change",
+      "wrong apartment",
+      "redirect"
+    ],
+    "body": "Select the order in Orders and check whether its status is Processing. If Edit shipping address appears, enter the complete replacement address, including the apartment or unit number. Review the postal code, save the change and check the updated address on the order page.\n\nUpdating your saved address book only affects future checkouts. If editing is unavailable, contact support promptly with your order number. Once the carrier has collected the parcel, open Track package to check whether the carrier offers a pickup point or redirection. A reroute depends on carrier approval."
+  },
+  {
+    "title": "Report a missing parcel marked delivered",
+    "category": "shipping",
+    "keywords": [
+      "lost package",
+      "marked delivered",
+      "missing delivery"
+    ],
+    "body": "Open Track package and check the delivery timestamp, photo and any location notes. Compare the destination in your order with your current address. Check the mailroom, usual safe places and reception desk, then ask anyone who might have accepted the parcel for you.\n\nIf you still cannot locate it, select Report missing delivery on the order page. Include the order number, the missing items and the places you checked. Keep any carrier messages. ShopNova support will use these details to request a delivery investigation and explain the available options once the carrier responds."
+  },
+  {
+    "title": "Why did my order arrive in separate boxes?",
+    "category": "shipping",
+    "keywords": [
+      "split shipment",
+      "multiple packages",
+      "partial delivery"
+    ],
+    "body": "ShopNova sometimes ships items from different warehouses. Open Orders, select your purchase and scroll to Packages. Each package lists the items inside, its own tracking link and an estimated arrival date. Compare the contents of the box you received with the items listed for that package.\n\nIf another package is still in transit, follow its separate tracking link. If an item is missing from a box that should contain it, keep the packing slip and packaging. Select Report an issue beside the item and describe what arrived."
+  },
+  {
+    "title": "Tracking has stopped updating",
+    "category": "shipping",
+    "keywords": [
+      "stalled tracking",
+      "delayed order",
+      "carrier scan"
+    ],
+    "body": "Check the most recent event under Orders and then Track package. A parcel moving between sorting centers can travel for several days without a new scan. Compare the timestamp with the estimated delivery window and look for a carrier notice about local delays.\n\nIf the last estimated day has passed or the carrier requests help from the sender, choose Get shipping help on the order. Include the tracking number and date of the last scan. Support can ask the carrier to trace your shipment. Keep the original order open while the trace is pending."
+  },
+  {
+    "title": "Arrange pickup after a missed delivery",
+    "category": "shipping",
+    "keywords": [
+      "failed delivery",
+      "pickup point",
+      "redelivery"
+    ],
+    "body": "Open the tracking link from your ShopNova order and read the carrier's attempted delivery notice. Check whether another delivery is scheduled or the parcel is waiting at a pickup point. Use the carrier's delivery options to select a new slot if one is offered.\n\nFor pickup, confirm the location, opening hours and collection deadline before traveling. Bring the identification and collection code listed in the notice. If tracking shows Return to sender, contact support with the order number so we can check the parcel's return status and discuss next steps."
+  },
+  {
+    "title": "I was charged twice for one order",
+    "category": "billing",
+    "keywords": [
+      "duplicate charge",
+      "pending authorization",
+      "double payment"
+    ],
+    "body": "Compare the two entries in your payment app. If one says Pending and the other says Posted, the pending entry may be a temporary authorization. Your bank controls when that hold clears. Check Orders to see whether you received one confirmation or two.\n\nIf both payments have posted for a single order, open Billing help and choose Duplicate charge. Include your order number, the amounts and the dates. Cover payment details on any screenshot. A billing specialist will compare the entries against our payment records before deciding whether a correction is due."
+  },
+  {
+    "title": "ShopNova refund policy and eligibility",
+    "category": "billing",
+    "keywords": [
+      "refund policy",
+      "original payment",
+      "return window"
+    ],
+    "body": "Most electronics qualify for a return request within 30 calendar days of delivery. Open Orders and select Return or replace to check eligibility for your item. Include the accessories and proof of purchase. Items labeled final sale require a support review if they arrive faulty.\n\nOnce the warehouse inspects a return, you receive the decision by email. Approved refunds go to the original payment method. Original shipping fees are reviewed separately for damaged or incorrect shipments. For questions about an exception, send the order number and reason through Billing help."
+  },
+  {
+    "title": "Download an invoice or receipt",
+    "category": "billing",
+    "keywords": [
+      "invoice",
+      "receipt",
+      "PDF",
+      "billing records"
+    ],
+    "body": "Sign in to the account used for the purchase. Open Orders, select the order number and choose Documents. Select Download invoice to save a PDF with the billed items, taxes and total. For a guest purchase, use View order in the confirmation email to reach the same documents.\n\nInvoices appear once payment is captured. If you only see an order summary, check the payment status first. For a missing invoice on a completed purchase, contact Billing help with the order number and describe which document you need."
+  },
+  {
+    "title": "Upgrade from Free to Pro or Enterprise",
+    "category": "billing",
+    "keywords": [
+      "plan upgrade",
+      "subscription",
+      "enterprise"
+    ],
+    "body": "Open Account, then Plans and billing. Choose Compare plans to see which features are included in Free, Pro and Enterprise. Select Pro to review the price, any prorated adjustment and your next renewal date. Confirm only after checking the payment method and total.\n\nFor Enterprise, choose Request a quote and provide your team size and preferred contact address. An administrator must approve changes for a shared account. If a confirmed upgrade does not appear, refresh the plan page and send support the confirmation reference before purchasing again."
+  },
+  {
+    "title": "Check the status of an approved refund",
+    "category": "billing",
+    "keywords": [
+      "refund pending",
+      "bank processing",
+      "refund reference"
+    ],
+    "body": "Select the original purchase in Orders and open Refund details. A request under review is still waiting for a decision. An approved request shows the refund amount and payment destination. Once the status changes to Issued, note the issue date and transaction reference.\n\nBanks typically take five to ten business days after issue to display the credit. Check the statement for the original payment method, including the original purchase date. If the credit is still missing after that window, contact Billing help with the refund reference so we can trace it."
+  },
+  {
+    "title": "Update the payment method for a subscription",
+    "category": "billing",
+    "keywords": [
+      "saved card",
+      "payment method",
+      "renewal"
+    ],
+    "body": "Go to Account, open Plans and billing and select Manage payment methods. Choose Add payment method and complete the secure form. After your bank finishes verification, select the new method and choose Use for renewals. Check the next renewal summary to confirm your selection.\n\nYou can remove the previous method once another valid method is assigned to the subscription. Changing a renewal method leaves completed orders unchanged. If verification fails, contact the payment provider or try a different supported method. Keep card details out of support messages."
+  },
+  {
+    "title": "Cancel automatic plan renewal",
+    "category": "billing",
+    "keywords": [
+      "cancel subscription",
+      "downgrade",
+      "recurring charge"
+    ],
+    "body": "Under Account, select Plans and billing and open Manage subscription. Choose Turn off renewal. Review the date your current access ends and confirm the change. Save the confirmation email and check that the subscription now shows Expires on instead of Renews on.\n\nPaid features remain available through the end of the current billing period. After that, the account returns to Free. If the renewal was already charged, use Billing help to request a review of that payment. Include the subscription reference and charge date so the team can locate it."
+  },
+  {
+    "title": "Reset a forgotten password",
+    "category": "account",
+    "keywords": [
+      "password reset",
+      "forgot password",
+      "sign in"
+    ],
+    "body": "On the ShopNova sign-in screen, select Forgot password. Enter the email address linked to your account and choose Send reset link. Check your inbox and spam folder for the message. Open the newest link within 30 minutes and choose a unique password.\n\nIf you requested several links, only the most recent one works. After saving the new password, return to the sign-in page and enter it manually once before updating your password manager. If the email never arrives, contact account support. Keep your password and reset link private."
+  },
+  {
+    "title": "Set up two-factor authentication",
+    "category": "account",
+    "keywords": [
+      "2FA",
+      "authenticator app",
+      "two-step verification"
+    ],
+    "body": "Sign in and open Account, then Security. Under Two-factor authentication, select Set up authenticator. Open your authenticator app, add a new account and scan the QR code shown by ShopNova. Enter the current six-digit code on the ShopNova setup screen to confirm the connection.\n\nSave the recovery codes somewhere private that you can access without your phone. Each code works once. Test a new sign-in in a separate browser window before closing the setup page. Never send a QR code, verification code or recovery code to support."
+  },
+  {
+    "title": "Request account deletion and data removal",
+    "category": "account",
+    "keywords": [
+      "delete account",
+      "erase personal data",
+      "privacy request"
+    ],
+    "body": "Download any invoices you need and check for open returns or orders first. Then open Account, select Privacy and choose Request account deletion. Review the information about saved addresses, order history and membership access. Follow the verification instructions sent to your registered email.\n\nA privacy specialist reviews each request and explains which records must be retained for transaction or legal obligations. Submitting the form begins a review. Wait for the confirmation before assuming deletion is complete. If you cannot sign in, contact support and request a privacy review without attaching identification documents."
+  },
+  {
+    "title": "Change the email address on your account",
+    "category": "account",
+    "keywords": [
+      "change email",
+      "new address",
+      "verification"
+    ],
+    "body": "Go to Account and select Profile. Choose Edit beside your current email address and enter the new one carefully. Confirm your identity using the prompts on the page. ShopNova sends a verification link to the new inbox and a change notice to the previous one.\n\nOpen the verification link, then return to Profile and confirm the new address appears. Use that address the next time you sign in. If the address is already linked to another account or you lost access to the old inbox, ask account support for help."
+  },
+  {
+    "title": "Recover access after losing your phone",
+    "category": "account",
+    "keywords": [
+      "lost phone",
+      "recovery code",
+      "locked out"
+    ],
+    "body": "On the verification screen, choose Try another way. If you saved your ShopNova recovery codes, enter an unused code directly on the sign-in page. Once you regain access, open Security and remove the lost phone from your trusted devices. Set up your new authenticator and save fresh recovery codes.\n\nIf you have no codes left, choose Account recovery to start a manual identity check. Use an email address you can still access. Support will explain the next verification step through the recovery process. Keep one-time codes private throughout the review."
+  },
+  {
+    "title": "Manage saved delivery addresses",
+    "category": "account",
+    "keywords": [
+      "address book",
+      "default address",
+      "remove address"
+    ],
+    "body": "Open Account and choose Address book. Select Add address to enter a new destination or Edit to update an existing entry. Include any unit number and check the postal code. Select Set as default if you want this address selected automatically during future purchases.\n\nTo remove an old address, choose Delete beside it and confirm. Review the destination again at your next checkout, especially if a browser fills in the form. For a purchase already placed, open that purchase in Orders and check its separate shipping address options."
+  },
+  {
+    "title": "Stop promotional emails",
+    "category": "account",
+    "keywords": [
+      "unsubscribe",
+      "newsletters",
+      "email preferences"
+    ],
+    "body": "Open Account and choose Notifications. Under Email preferences, clear the boxes for offers, product announcements or newsletters you no longer want. Save changes and check that the toggles remain off when you reopen the page. You can also use Unsubscribe at the bottom of a promotional email.\n\nA message already queued for delivery may still arrive. Order confirmations, account alerts and return updates continue because they concern your purchases or account access. If promotional messages continue after two business days, send support the subject line and date of a recent example."
+  },
+  {
+    "title": "Cancel an order before it ships",
+    "category": "orders",
+    "keywords": [
+      "cancel order",
+      "processing",
+      "accidental purchase"
+    ],
+    "body": "Open Orders and select the purchase you want to cancel. If its status is Processing, look for Cancel order. Select the items, choose a reason and review the quantities before confirming. Check for a cancellation email and make sure the selected items show Canceled on the order page.\n\nIf the button is missing, packing may already have started. Contact support with your order number to check whether cancellation is still possible. For a package already shipped, wait for delivery and use Return or replace to check the return options for each item."
+  },
+  {
+    "title": "Start a return for an unwanted item",
+    "category": "orders",
+    "keywords": [
+      "return request",
+      "send back",
+      "return label"
+    ],
+    "body": "Find the purchase in Orders and choose Return or replace beside the item. Most electronics have a 30-day return window starting on delivery. Choose Return, select the quantity and reason, then review any shipping deduction shown before you submit the request.\n\nOnce the return is authorized, follow the instructions to download a label or collect a drop-off code. Pack the item with its original accessories and remove personal data from devices. Keep the drop-off receipt until the warehouse confirms the return. Follow progress under Return details on the original order."
+  },
+  {
+    "title": "Exchange an item for a different version",
+    "category": "orders",
+    "keywords": [
+      "exchange",
+      "different color",
+      "replacement size"
+    ],
+    "body": "Open the delivered order and select Return or replace. Choose Exchange to see available colors, sizes or configurations for that item. Check the replacement model carefully and review any price difference. If your preferred version is unavailable, you can check whether a standard return is available instead.\n\nConfirm the exchange request and follow the packing instructions provided for the original item. Include the accessories listed on the exchange page. Save the carrier receipt. You can track the returned item and the replacement separately under Exchange details once each shipment is scanned."
+  },
+  {
+    "title": "Report an item damaged on arrival",
+    "category": "orders",
+    "keywords": [
+      "damaged item",
+      "broken screen",
+      "cracked delivery"
+    ],
+    "body": "Keep the shipping carton, padding and item together. If the device is visibly damaged, leave it powered off. Take clear photos of the outside of the box, the packaging inside and the damage to the product. Cover any personal details visible on the shipping label.\n\nOpen Orders, choose Report an issue and select Arrived damaged. Attach the photos and describe the condition when you opened the package. Wait for support to review the report before sending anything back. Some damaged electronics require special collection arrangements, and the team will confirm the appropriate option."
+  },
+  {
+    "title": "The wrong product was in my box",
+    "category": "orders",
+    "keywords": [
+      "wrong item",
+      "incorrect model",
+      "packing error"
+    ],
+    "body": "Compare the model number on the box with the product listed in your confirmation email. Check the packing slip and any other packages in the shipment. If the model or color differs from what you purchased, leave the item unused and keep all accessories together.\n\nSelect Report an issue on the affected order line and choose Incorrect item. Enter the model you received and attach a photo of its product label. Support will compare the packing record with your order and explain the available replacement or return options."
+  },
+  {
+    "title": "Find a guest purchase without an account",
+    "category": "orders",
+    "keywords": [
+      "guest checkout",
+      "order lookup",
+      "confirmation email"
+    ],
+    "body": "Search the inbox you used at checkout for a ShopNova confirmation. Check the spam folder and any other email address your browser may have filled in. Open View order in the confirmation message to see the purchase details and available return options.\n\nIf you cannot find the message, select Guest order lookup on the sign-in page. Enter your order number and checkout email to request a fresh access link. If you also lost the order number, send support the purchase date and item name. Leave payment credentials out of your message."
+  },
+  {
+    "title": "Replace a missing return label",
+    "category": "orders",
+    "keywords": [
+      "print label",
+      "QR code",
+      "return shipping"
+    ],
+    "body": "Open Orders and select the original purchase. Under Return details, check that the return is approved and the shipping deadline is still open. Choose Download label to save a fresh copy. If your carrier offers a paperless option, select Show drop-off code and bring the code to a participating location.\n\nUse the label assigned to that specific return. If several returns are open, match each label to the item list before sealing the boxes. For an expired or unreadable label, contact support with the return reference to request a replacement."
+  },
+  {
+    "title": "Check product warranty coverage",
+    "category": "product",
+    "keywords": [
+      "warranty",
+      "repair",
+      "manufacturing defect"
+    ],
+    "body": "Open the product page from your order and select Warranty and service. ShopNova branded electronics include a one-year limited warranty for manufacturing defects starting on delivery. Other brands list their own coverage periods and service contacts. Check the exclusions for accidental damage and ordinary wear before filing a claim.\n\nTo request service, choose Warranty help on your order. Describe the fault, list any troubleshooting you tried and include the model number. Keep your invoice available. A specialist will review the coverage and tell you whether inspection or additional information is needed."
+  },
+  {
+    "title": "Set up NovaBuds wireless earbuds",
+    "category": "product",
+    "keywords": [
+      "setup guide",
+      "Bluetooth pairing",
+      "NovaBuds"
+    ],
+    "body": "Charge the earbuds in their case before the first use. Open the lid with both earbuds inside and hold the case button until the light flashes blue. On your phone, open Bluetooth settings and select NovaBuds from the available devices. Wait for Connected to appear.\n\nPlay audio at low volume to test both sides. If the earbuds connect to a different device, turn off Bluetooth on that device temporarily and repeat pairing. For a previously paired phone, remove the old NovaBuds entry before trying again. Keep the case near the phone during setup."
+  },
+  {
+    "title": "Check USB-C dock compatibility with a laptop",
+    "category": "product",
+    "keywords": [
+      "compatibility",
+      "USB-C hub",
+      "external display"
+    ],
+    "body": "Find your laptop model in its system information screen. Look up the port specifications in the manufacturer's guide and check for DisplayPort Alt Mode or Thunderbolt support. A USB-C connector alone can carry data without supporting an external display. Compare the listed features with the dock's Requirements section.\n\nFor charging through the dock, compare the laptop's required wattage with the dock's power delivery output. Check the supported monitor resolution and refresh rate as well. If the specifications are unclear, send product support the laptop model, dock model and desired display setup."
+  },
+  {
+    "title": "Choose a replacement charging cable",
+    "category": "product",
+    "keywords": [
+      "USB cable",
+      "charging speed",
+      "connector"
+    ],
+    "body": "Check the connector on your device and the port on your power adapter. A USB-C to USB-C cable has the same oval connector at both ends. A USB-A to USB-C cable has a larger rectangular plug for the adapter. Select a cable that matches both ports.\n\nLook up the charging wattage recommended for your device and compare it with the cable rating in Specifications. If you also transfer photos or use a monitor, check the listed data speed and video support. Contact product support with both model numbers if you need a compatibility check."
+  },
+  {
+    "title": "Find a device model or serial number",
+    "category": "product",
+    "keywords": [
+      "serial number",
+      "model code",
+      "product label"
+    ],
+    "body": "Check the product label on the bottom or back of the device. The model code identifies a product version, while the serial number identifies an individual unit. For small accessories, check the inside of the charging case or the barcode label on the original box.\n\nOn devices with a screen, open Settings and look under About or Device information. Match the model with the one shown on your invoice. Share the model for general compatibility questions. Only enter the full serial number in the private service form when requested for warranty verification."
+  },
+  {
+    "title": "Update a NovaSound speaker",
+    "category": "product",
+    "keywords": [
+      "speaker firmware",
+      "software update",
+      "NovaSound"
+    ],
+    "body": "Charge the speaker and pair it with your phone before opening the NovaSound companion app. Select the speaker, open Device settings and choose Firmware update. Compare the installed version with the available version and review the release notes. Start the update when the phone has a stable connection.\n\nKeep the speaker nearby and leave the app open while the progress bar advances. The speaker may restart during installation. After it reconnects, check the version again. If the update stops repeatedly, send product support the current version and the error shown in the app."
+  },
+  {
+    "title": "ShopNova app crashes during checkout",
+    "category": "technical",
+    "keywords": [
+      "app crash",
+      "checkout freeze",
+      "app closes"
+    ],
+    "body": "Before trying to pay again, open Orders in a web browser and look for a confirmation email. If a purchase appears, check its payment status first. If there is no order, close the app completely, install the latest ShopNova update and restart your phone.\n\nReopen the cart and confirm the quantities. You can use the browser checkout if the app still closes and no payment is pending. Report repeated crashes through Technical support with your phone model, operating system, app version and the last button you tapped. Omit any payment details."
+  },
+  {
+    "title": "Fix a checkout error in the browser",
+    "category": "technical",
+    "keywords": [
+      "checkout error",
+      "place order",
+      "spinning button"
+    ],
+    "body": "If Place order keeps spinning, check your inbox and order history before submitting again. A completed purchase can appear even when the confirmation page fails to load. If a payment is pending without an order, ask Billing help to check it before retrying.\n\nFor an error before payment, refresh the cart and confirm that each item is in stock. Reenter the postal code and select an available delivery method. Try a private browser window if the page still stalls. Send support the error text, browser version and checkout step if the issue persists."
+  },
+  {
+    "title": "What to do when payment is declined",
+    "category": "technical",
+    "keywords": [
+      "card declined",
+      "payment failed",
+      "bank verification"
+    ],
+    "body": "Check whether your bank requested approval in its app. Confirm the billing address and postal code in the secure checkout form match your bank records. Review any spending limits with your payment provider. The bank can explain a decline that ShopNova only sees as a failed authorization.\n\nCheck Orders and your statement before making another attempt. If an order exists or a charge is pending, ask Billing help to review it. Otherwise, try another supported payment method. When reporting the error, include the time and displayed message without sharing card numbers or verification codes."
+  },
+  {
+    "title": "A promo code will not apply",
+    "category": "technical",
+    "keywords": [
+      "discount code",
+      "coupon error",
+      "promotion"
+    ],
+    "body": "Open the offer details and check its expiration date, minimum subtotal and eligible products. Some promotions apply only to selected models or first purchases. Sign in to the qualifying account, remove any spaces around the code and choose Apply in the cart.\n\nCheck the discount line before proceeding to payment. If another offer is already active, remove it and try the preferred code by itself. For a code that still fails on eligible items, send support the offer name, product names and exact error message so the team can review the conditions."
+  },
+  {
+    "title": "Product pages show a blank screen",
+    "category": "technical",
+    "keywords": [
+      "page loading",
+      "blank page",
+      "browser cache"
+    ],
+    "body": "Open another product page to check whether the issue affects one item or the whole store. Refresh the affected page once and try the same link in a private window. If the private window works, clear the stored site data for ShopNova in your browser settings.\n\nClearing site data may sign you out, so save any guest cart details first. Reopen the page in an updated browser. If it remains blank, contact Technical support with the product link, browser version and approximate time of the issue. Remove private information from screenshots."
+  },
+  {
+    "title": "Shopping cart items disappeared",
+    "category": "technical",
+    "keywords": [
+      "empty cart",
+      "cart sync",
+      "missing items"
+    ],
+    "body": "Check whether you added the products while signed in or as a guest. Guest carts are stored in the browser you used, so return to that device and browser first. For an account cart, confirm the same email address appears in Profile on each device.\n\nRefresh the cart and check Saved items for products that moved there when stock changed. If you recently cleared browser data, use Recently viewed to find the products again. For repeated sync problems, send support the affected item names and which devices show different quantities."
+  }
+]

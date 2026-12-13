@@ -1,35 +1,10 @@
 """Run against a pgvector-enabled PostgreSQL database with TEST_DATABASE_URL."""
 
-import os
-from uuid import uuid4
-
 import pytest
-from sqlalchemy import create_engine, inspect, select
+from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
-from sqlalchemy.schema import CreateSchema
 
-from app.models import AgentRun, AuditLog, Base, Customer, KBArticle, Tenant, Ticket, User
-
-
-@pytest.fixture
-def db():
-    url = os.getenv("TEST_DATABASE_URL")
-    if not url:
-        pytest.skip("Set TEST_DATABASE_URL to run PostgreSQL tests")
-
-    # DDL and data share one uncommitted transaction, isolated from application tables.
-    engine = create_engine(url)
-    schema = f"test_{uuid4().hex}"
-    try:
-        with engine.connect() as connection:
-            connection.execute(CreateSchema(schema))
-            connection.execution_options(schema_translate_map={None: schema})
-            Base.metadata.create_all(connection)
-            with Session(connection) as session:
-                yield session
-    finally:
-        engine.dispose()
+from app.models import AgentRun, AuditLog, Customer, KBArticle, Tenant, Ticket, User
 
 
 def test_schema_and_vector_search(db):

@@ -1,1 +1,212 @@
-[]
+[
+  {
+    "difficulty": "easy",
+    "customer": "Ayesha",
+    "channel": "chat",
+    "subject": "Where is my order?",
+    "body": "I see ORD-1234 was shipped. Where can I track my NovaBuds and find the latest scan?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Bruno",
+    "channel": "email",
+    "subject": "Forgot my password",
+    "body": "I have a new laptop and can't remember my ShopNova password. How do I reset it?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Cleo",
+    "channel": "web",
+    "subject": "Standard delivery estimate",
+    "body": "Our dock order ORD-1236 is processing. How many business days does standard delivery normally take once it leaves?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Dara",
+    "channel": "chat",
+    "subject": "No tracking scans yet",
+    "body": "I got the shipping email for ORD-1237 this morning but the tracking page is blank. Is that normal?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Elio",
+    "channel": "web",
+    "subject": "Which reset link should I use?",
+    "body": "I requested a password reset twice by mistake. I have both emails now. Does it matter which link I open?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Farah",
+    "channel": "chat",
+    "subject": "Express shipping time",
+    "body": "I'm buying a charger for a trip. How long does express shipping normally take after dispatch?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Gita",
+    "channel": "email",
+    "subject": "Find the tracking number",
+    "body": "Our reception team needs the carrier and tracking number for the monitor stand in ORD-1240. Where do I look?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Hugo",
+    "channel": "web",
+    "subject": "When does the delivery window start?",
+    "body": "My laptop sleeve ORD-1241 still says processing. Does the three to five day shipping estimate include packing time?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Iris",
+    "channel": "email",
+    "subject": "My password reset link expired",
+    "body": "I opened yesterday's password reset email and the link no longer works. How do I get a fresh one?"
+  },
+  {
+    "difficulty": "easy",
+    "customer": "Jules",
+    "channel": "chat",
+    "subject": "Delivery date for my webcam",
+    "body": "Can you point me to the estimated arrival date for ORD-1243? I want to be home for the delivery."
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Kian",
+    "channel": "email",
+    "subject": "Two payments for one hub",
+    "body": "I only bought one hub under ORD-1244 but see two entries for $42.50. One is pending. Should I report a duplicate?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Lina",
+    "channel": "web",
+    "subject": "Return unopened earbuds",
+    "body": "The NovaBuds from ORD-1245 arrived last week. I received a pair as a gift too, so I'd like to send the unopened box back. How do I start?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Mira",
+    "channel": "chat",
+    "subject": "Missing apartment number",
+    "body": "I forgot the apartment number on ORD-1246. It's still processing. How do I correct the address on this purchase?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Noel",
+    "channel": "email",
+    "subject": "Same amount posted twice",
+    "body": "My statement shows two posted payments of $34.50 for ORD-1247 and I only got one order email. Can someone check the extra charge?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Omar",
+    "channel": "chat",
+    "subject": "Return a lamp without a printer",
+    "body": "The desk lamp in ORD-1248 is too big for my shelf. I want to return it but I don't own a printer. Can I get a drop-off code?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Priya",
+    "channel": "web",
+    "subject": "Move delivery to the new office",
+    "body": "I changed our saved office address after placing ORD-1249. The order still shows our old office. What else do I need to update?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Quinn",
+    "channel": "chat",
+    "subject": "Was I billed twice?",
+    "body": "I clicked pay twice on ORD-1250 after a delay. Now I see two $10 entries but one mouse pad arrived. What should I check?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Rafi",
+    "channel": "email",
+    "subject": "Return window for a keyboard",
+    "body": "I received ORD-1251 about three weeks ago and the keyboard layout doesn't suit me. Can I still return it with the original accessories?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Sora",
+    "channel": "web",
+    "subject": "Redirect a shipped parcel",
+    "body": "The stand in ORD-1252 is already on its way to my previous address. Is there a way to redirect it to a pickup point?"
+  },
+  {
+    "difficulty": "medium",
+    "customer": "Tariq",
+    "channel": "email",
+    "subject": "Duplicate payment on our statement",
+    "body": "Accounting sees two settled $26 payments against ORD-1253. We have one invoice for one HDMI adapter. What details do you need to investigate?"
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Ayesha",
+    "channel": "chat",
+    "subject": "Checkout crashes after I tap Pay",
+    "body": "The app closes as soon as I tap Pay for a second pair of earbuds. It happened twice. No confirmation yet and I'm worried I'll be charged twice."
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Bruno",
+    "channel": "email",
+    "subject": "Refund the full $149.99",
+    "body": "The headphones in ORD-1254 keep disconnecting. I've tried two phones. I want the full $149.99 back instead of a replacement."
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Cleo",
+    "channel": "web",
+    "subject": "Broken monitor and no response",
+    "body": "The screen on our studio monitor from ORD-1255 arrived cracked. This is my third message. I'm furious and I want all $329 refunded now."
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Dara",
+    "channel": "email",
+    "subject": "Close my account and erase my data",
+    "body": "I want you to delete my account, all stored addresses and my purchase history. Please explain what you have to retain and how I'll get confirmation."
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Elio",
+    "channel": "chat",
+    "subject": "Still waiting for my money",
+    "body": "ORD-1257 says refunded but my bank has no credit after three weeks. I've been bounced between teams and I'm sick of repeating myself. Get a person on this!"
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Farah",
+    "channel": "web",
+    "subject": "Tablet refund after 35 days",
+    "body": "The tablet from ORD-1258 stopped turning on five weeks after delivery. I need a $279 refund even though the normal return window is over. Can someone review it?"
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Gita",
+    "channel": "email",
+    "subject": "No tracking update for nine days",
+    "body": "Our event is over and the presenter from ORD-1259 still hasn't arrived. This is unacceptable. Tracking hasn't changed in nine days and nobody will tell me where it is."
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Hugo",
+    "channel": "chat",
+    "subject": "Checkout freezes with a pending payment",
+    "body": "ShopNova froze during checkout on my phone and crashed on reopening. The bank shows a pending amount but I have no order email. Please investigate before I try again."
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Iris",
+    "channel": "email",
+    "subject": "Remove personal records after my return",
+    "body": "My return for ORD-1261 is complete. I want my account and personal data erased, including support messages. Can a privacy specialist confirm what happens to billing records?"
+  },
+  {
+    "difficulty": "hard",
+    "customer": "Jules",
+    "channel": "web",
+    "subject": "App quits when I choose shipping",
+    "body": "I updated the app and restarted my phone. It still crashes every time I pick express delivery at checkout. This is the fourth attempt and I'm beyond frustrated."
+  }
+]

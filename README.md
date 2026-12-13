@@ -28,6 +28,36 @@ python -m pytest -q
 
 The setup check connects to PostgreSQL, checks for pgvector, pings Redis, and asks Ollama for an embedding and a short reply. It leaves the database schema unchanged. The default test run skips PostgreSQL tests unless `TEST_DATABASE_URL` is set.
 
+## Load the ShopNova demo
+
+With PostgreSQL and Ollama running, run both seed commands in the virtual environment. They initialize the schema, so the API can stay offline.
+
+```sh
+cd backend
+python -m app.seed.seed_kb
+python -m app.seed.seed_tickets
+cd ..
+```
+
+The fictional dataset includes 40 help articles across six categories, 20 customers, 30 orders and 30 tickets with opening messages. The ticket file has ten cases at each difficulty level. Tickets start unclassified so the agent can triage them later.
+
+The knowledge base seed embeds each title and paragraph with `nomic-embed-text`. It combines the title (40%) and average paragraph vector (60%) into one 768-dimensional vector per article, then prints the three closest results for “where is my order”. The tracking guide should appear near the top.
+
+Rerunning the commands refreshes articles by title and skips existing purchases and tickets. It preserves ticket status and replies. To try a different query, run Python from `backend/` and use the tenant ID for ShopNova.
+
+```python
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from app.database import get_engine
+from app.models import Tenant
+from app.services.kb_service import search_knowledge_base
+
+with Session(get_engine()) as db:
+    shop = db.scalars(select(Tenant).where(Tenant.slug == "shopnova")).one()
+    for article in search_knowledge_base(db, "password reset", tenant_id=shop.id):
+        print(article.title)
+```
+
 ## Run the API
 
 ```sh
