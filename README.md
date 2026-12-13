@@ -1,3 +1,40 @@
 # SupportPilot
 
 Support teams spend hours answering routine questions while complex tickets wait for attention. SupportPilot is a local-first demo for ShopNova, a fictional electronics store, designed to triage tickets, draft replies from help articles and order records, and route sensitive cases to a person for review. The planned stack combines FastAPI and LangGraph with Ollama, PostgreSQL with pgvector, Redis, and a Next.js dashboard.
+
+## Local setup
+
+Use Python 3.11, Docker with Compose, and a running Ollama server. Local development needs no cloud API keys. Run these commands from the repository root.
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r backend/requirements.txt
+cp -n backend/.env.example backend/.env
+```
+
+Replace the example `JWT_SECRET` in `backend/.env` with the output of `openssl rand -hex 32`. Leave the cloud API keys blank. Both the root `.env` and `backend/.env` are ignored by Git.
+
+Compose binds PostgreSQL to `127.0.0.1:5432` and Redis to `127.0.0.1:6379`. If another PostgreSQL server uses port 5432, set `POSTGRES_PORT=5433` in a root `.env` file and change the port in `backend/.env`’s `DATABASE_URL` to 5433 before starting Compose.
+
+```sh
+docker compose up -d --wait
+ollama pull llama3.2:3b
+ollama pull nomic-embed-text
+python backend/check_setup.py
+python -m pytest -q
+```
+
+The setup check connects to PostgreSQL, checks for pgvector, pings Redis, and asks Ollama for an embedding and a short reply. It leaves the database schema unchanged. The API test runs independently of these services.
+
+## Run the API
+
+```sh
+cd backend
+python -m uvicorn app.main:app --reload
+```
+
+Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. Only the health endpoint is implemented at this stage. See [the architecture notes](ARCHITECTURE.md) for the planned workflow.
+
+Stop the API with Ctrl+C. From the repository root, run `docker compose down` to stop the services and preserve the PostgreSQL volume.
