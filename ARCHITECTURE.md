@@ -23,7 +23,14 @@ LangGraph runs six nodes in order.
 
 - `backend/app/` holds the API, graph, data services, database models and fictional seed data.
 - `backend/tests/` holds API, database and agent tests. PostgreSQL tests use temporary schemas.
-- `frontend/` and `evals/` contain placeholders for the dashboard and evaluation suite.
+- `frontend/` contains the Next.js App Router dashboard, TypeScript components, Tailwind styling and Recharts chart.
+- `evals/` contains placeholders for the evaluation suite.
+
+## Dashboard and metrics
+
+The browser calls the same-origin Next.js API route. Next.js forwards credentials to FastAPI on login and stores the returned JWT in a 30-minute HTTP-only cookie. FastAPI validates the token on each request and scopes database queries to the authenticated tenant. The UI reads the current role from `GET /auth/me`.
+
+The summary counts distinct tickets with a completed decision. The auto-resolution rate is the fraction of these tickets with an automatic decision. Cost per processed ticket divides total recorded API cost by that same denominator. Average response time uses recorded agent run latency in milliseconds and excludes time waiting for human review. The category chart counts all tickets including those awaiting classification.
 
 ## Human review
 

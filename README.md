@@ -72,7 +72,26 @@ On startup, FastAPI reads `DATABASE_URL` from the environment or `backend/.env`,
 
 Open [Swagger UI](http://localhost:8000/docs) or check [API health](http://localhost:8000/health) for `{"status":"ok"}`. Ticket endpoints require a bearer token. To use Swagger, call `POST /auth/login` with a demo email and the matching password from `backend/.demo.env`, then paste the returned access token into **Authorize**. Tokens expire after 30 minutes. The tenant defaults to `shopnova`.
 
-## Try a human review
+## Open the dashboard
+
+Keep FastAPI running on port 8000. From the repository root in a second terminal, use Node.js 22 or newer and npm.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [SupportPilot](http://localhost:3000). Use workspace `shopnova`, email `agent@shopnova.example` and the value of `AGENT_PASSWORD` in `backend/.demo.env`. To check read-only access, use `viewer@shopnova.example` and `VIEWER_PASSWORD`. The frontend forwards requests to `http://127.0.0.1:8000` by default. To change the backend, set `API_URL` in `frontend/.env.local` and restart Next.js.
+
+- **Tickets** prioritizes tickets in review. Filter by status or category, or press `/` to search by customer, subject, channel or ID. Create a ticket with **New ticket**, then choose **Run agent** on its detail page.
+- **Review** a draft alongside the customer’s orders and conversation. Expand its cited article, save edits, approve the reply or escalate the ticket. The audit log shows the resulting actions.
+- **Analytics** shows the auto-resolution rate and cost per processed ticket, average agent response time, and category counts. Unprocessed tickets appear under Unclassified.
+- **Knowledge base** returns the three closest articles. Agents and admins can publish an article and embed it locally.
+
+Use `npm run check` and `npm run build` in `frontend/` to verify types and the production build.
+
+## Try a human review through the API
 
 In a second terminal, start at the repository root. This example signs in as an agent, runs the model on the first seeded duplicate-charge ticket and reads the review queue. It leaves the reply pending for inspection.
 

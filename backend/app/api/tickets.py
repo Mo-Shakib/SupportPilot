@@ -1,18 +1,13 @@
-from typing import Annotated
-
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query
 from httpx import HTTPError
 from ollama import ResponseError
 from pydantic import ValidationError
-from sqlalchemy.orm import Session
 
-from ..auth import current_user, reviewer
-from ..database import get_db
-from ..models import User
 from ..schemas import (
     AgentResult,
     EditDraft,
     Escalate,
+    NewTicket,
     ReviewResult,
     TicketDetail,
     TicketStatus,
@@ -20,11 +15,14 @@ from ..schemas import (
 )
 from ..services import review_service
 from ..services.ticket_service import run_agent
+from .deps import Database, Reader, Reviewer
 
 router = APIRouter(prefix="/api/tickets", tags=["tickets"])
-Database = Annotated[Session, Depends(get_db)]
-Reader = Annotated[User, Depends(current_user)]
-Reviewer = Annotated[User, Depends(reviewer)]
+
+
+@router.post("")
+def create(payload: NewTicket, db: Database, user: Reviewer) -> TicketDetail:
+    return review_service.create_ticket(db, user.tenant_id, payload)
 
 
 @router.get("")

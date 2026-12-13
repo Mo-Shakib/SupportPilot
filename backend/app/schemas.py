@@ -19,7 +19,29 @@ class AgentResult(Triage):
     latency_ms: int
 
 
+class CustomerInfo(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    plan: str
+
+
+class OrderInfo(BaseModel):
+    order_number: str
+    status: str
+    total: str
+    items_json: list[dict]
+
+
+class AuditEntry(BaseModel):
+    action: str
+    user_id: int | None
+    created_at: datetime
+    reason: str | None
+
+
 class TicketSummary(BaseModel):
+    customer_name: str | None
     id: int
     customer_id: int | None
     subject: str
@@ -39,6 +61,9 @@ class Message(BaseModel):
 
 
 class TicketDetail(TicketSummary):
+    customer: CustomerInfo | None
+    orders: list[OrderInfo]
+    audit_log: list[AuditEntry]
     run_id: int | None
     body: str
     messages: list[Message]
@@ -64,3 +89,41 @@ class ReviewResult(BaseModel):
     ticket_id: int
     status: TicketStatus
     draft_reply: str | None
+
+
+class NewTicket(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    customer_id: int | None = Field(default=None, gt=0)
+    subject: str = Field(min_length=1, max_length=200)
+    body: str = Field(min_length=1, max_length=5000)
+    channel: Literal["email", "chat", "web"] = "web"
+
+
+class ArticleInput(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    title: str = Field(min_length=1, max_length=200)
+    category: Literal["shipping", "billing", "account", "orders", "product", "technical"]
+    body: str = Field(min_length=1, max_length=5000)
+    keywords: list[str] = Field(default_factory=list, max_length=20)
+
+
+class ArticleResult(BaseModel):
+    id: int
+    title: str
+    category: str
+    body: str
+
+
+class AnalyticsSummary(BaseModel):
+    total_tickets: int
+    processed_tickets: int
+    auto_resolved: int
+    auto_resolve_rate: float | None
+    avg_response_ms: float | None
+    total_cost_usd: float
+    cost_per_ticket_usd: float | None
+
+
+class CategoryCount(BaseModel):
+    category: str
+    count: int

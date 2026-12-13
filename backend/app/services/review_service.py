@@ -7,13 +7,33 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..agent.guardrails import check_draft, redact
-from ..models import AgentRun, AuditLog, Feedback, Ticket, TicketMessage, User
-from ..schemas import EditDraft, Message, ReviewResult, TicketDetail, TicketSummary
+from ..models import (
+    AgentRun,
+    AuditLog,
+    Customer,
+    Feedback,
+    Order,
+    Ticket,
+    TicketMessage,
+    User,
+)
+from ..schemas import (
+    AuditEntry,
+    EditDraft,
+    Message,
+    NewTicket,
+    ReviewResult,
+    TicketDetail,
+    TicketSummary,
+)
 
 
-def summary(ticket: Ticket, confidence: float | None, decision: str | None) -> TicketSummary:
+def summary(
+    ticket: Ticket, confidence: float | None, decision: str | None, name: str | None
+) -> TicketSummary:
     return TicketSummary(
         id=ticket.id,
+        customer_name=name,
         customer_id=ticket.customer_id,
         subject=redact(ticket.subject),
         channel=ticket.channel,
@@ -38,7 +58,8 @@ def list_tickets(
         .scalar_subquery()
     )
     query = (
-        select(Ticket, AgentRun.confidence, AgentRun.decision)
+        select(Ticket, AgentRun.confidence, AgentRun.decision, Customer.name)
+        .outerjoin(Customer, Customer.id == Ticket.customer_id)
         .outerjoin(AgentRun, AgentRun.id == latest)
         .where(Ticket.tenant_id == tenant_id)
         .order_by(Ticket.id)
@@ -83,10 +104,47 @@ def ticket_detail(db: Session, ticket: Ticket) -> TicketDetail:
     messages = db.scalars(
         select(TicketMessage).filter_by(ticket_id=ticket.id).order_by(TicketMessage.id)
     )
+    customer = (
+        db.scalar(select(Customer).filter_by(tenant_id=ticket.tenant_id, id=ticket.customer_id))
+        if ticket.customer_id
+        else None
+    )
+    orders = (
+        db.scalars(select(Order).filter_by(customer_id=customer.id).order_by(Order.id.desc())).all()
+        if customer
+        else []
+    )
+    audit = db.scalars(
+        select(AuditLog)
+        .filter_by(tenant_id=ticket.tenant_id, ticket_id=ticket.id)
+        .order_by(AuditLog.id)
+    )
     return TicketDetail(
         **summary(
-            ticket, run.confidence if run else None, run.decision if run else None
+            ticket,
+            run.confidence if run else None,
+            run.decision if run else None,
+            customer.name if customer else None,
         ).model_dump(),
+        customer=customer,
+        orders=[
+            dict(
+                order_number=o.order_number,
+                status=o.status,
+                total=str(o.total),
+                items_json=o.items_json,
+            )
+            for o in orders
+        ],
+        audit_log=[
+            AuditEntry(
+                user_id=a.user_id,
+                action=a.action,
+                reason=a.details_json.get("reason"),
+                created_at=a.created_at,
+            )
+            for a in audit
+        ],
         run_id=run.id if run else None,
         body=redact(ticket.body),
         messages=[
@@ -160,3 +218,18 @@ def review_ticket(
     response = ReviewResult(ticket_id=ticket.id, status=ticket.status, draft_reply=draft)
     db.commit()
     return response
+
+
+def create_ticket(db: Session, tenant_id: int, data: NewTicket) -> TicketDetail:
+    if data.customer_id is not None and not db.scalar(
+        select(Customer.id).filter_by(id=data.customer_id, tenant_id=tenant_id)
+    ):
+        raise HTTPException(404, "Customer not found")
+    ticket = Ticket(tenant_id=tenant_id, **data.model_dump())
+    db.add(ticket)
+    db.flush()
+    db.add(TicketMessage(ticket_id=ticket.id, author_type="customer", body=ticket.body))
+    db.flush()
+    result = ticket_detail(db, ticket)
+    db.commit()
+    return result

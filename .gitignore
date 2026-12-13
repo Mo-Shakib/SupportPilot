@@ -226,3 +226,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env.local
+.env.*.local
+
+# Framework-generated local guidance from next dev
+/frontend/AGENTS.md

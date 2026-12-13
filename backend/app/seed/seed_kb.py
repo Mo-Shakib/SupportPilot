@@ -1,33 +1,12 @@
 """Embed the fictional ShopNova help center and refresh it by article title."""
 
-from statistics import fmean
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..database import get_engine, init_db
 from ..models import KBArticle
-from ..services.kb_service import embedding_model, search_knowledge_base
+from ..services.kb_service import embed_article, search_knowledge_base
 from .common import load_records, shopnova_id
-
-
-def embed_article(article: dict) -> list[float]:
-    """Blend a short title for intent with the mean of the paragraph vectors."""
-    heading = f"{article['category']} | {article['title']} | {', '.join(article['keywords'])}"
-    chunks = [
-        f"search_document: {heading}\n{paragraph.strip()}"
-        for paragraph in article["body"].split("\n\n")
-        if paragraph.strip()
-    ]
-    inputs = [f"search_document: {article['title']}", *chunks]
-    vectors = embedding_model().embed_documents(inputs)
-    if not chunks or len(vectors) != len(inputs) or any(len(v) != 768 for v in vectors):
-        raise ValueError(f"Invalid embeddings for {article['title']}")
-    title, *paragraphs = vectors
-    return [
-        0.4 * heading_value + 0.6 * fmean(values)
-        for heading_value, *values in zip(title, *paragraphs, strict=True)
-    ]
 
 
 def seed_kb(db: Session, articles: list[dict]) -> int:

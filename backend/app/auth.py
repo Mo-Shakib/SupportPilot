@@ -96,3 +96,9 @@ def reviewer(user: User = Depends(current_user)) -> User:
     if user.role not in {"admin", "agent"}:
         raise HTTPException(403, "An agent or admin is required")
     return user
+
+
+@router.get("/me")
+def profile(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict[str, str]:
+    tenant = db.get(Tenant, user.tenant_id)
+    return {"email": user.email, "role": user.role, "tenant": tenant.name}

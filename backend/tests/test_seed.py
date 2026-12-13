@@ -8,9 +8,10 @@ from sqlalchemy import func, select
 
 from app.models import Customer, KBArticle, Order, Tenant, Ticket, TicketMessage
 from app.seed.common import load_records
-from app.seed.seed_kb import embed_article, seed_kb
+from app.seed.seed_kb import seed_kb
 from app.seed.seed_tickets import CUSTOMERS, ORDERS, seed_tickets
 from app.services import kb_service
+from app.services.kb_service import embed_article
 
 
 def test_help_center_content():
@@ -46,7 +47,7 @@ def test_ticket_mix_and_order_ownership():
 
 def test_embedding_includes_title_and_both_paragraphs(monkeypatch):
     model = Mock()
-    monkeypatch.setattr("app.seed.seed_kb.embedding_model", lambda: model)
+    monkeypatch.setattr("app.services.kb_service.embedding_model", lambda: model)
     model.embed_documents.return_value = [[1.0] * 768, [0.0] * 768, [1.0] * 768]
     article = load_records("kb_articles.json")[0]
     assert embed_article(article) == pytest.approx([0.7] * 768)
